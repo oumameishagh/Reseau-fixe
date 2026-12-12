@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Réseaux fixes</title>
+<meta name="claude:search" content="Banque de QCM interactive pour réviser le module Réseaux fixes : supports de transmission, faisceaux hertziens, satellites, ADSL, VDSL2, fibre optique, FTTx, GPON et bilan de liaison optique. On répond à des questions à quatre choix avec correction expliquée, on passe un examen blanc de 20 questions et on relit des fiches de résumé par chapitre. Mise en page sobre, blanche et bleu canard, façon bulletin technique ; aussi appelée quiz, test d'entraînement ou fiches de révision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4e9eb);--mut:light-dark(#596068,#9aa5a9);--rule:light-dark(#d9dcdf,#26343a);--t:light-dark(#0b5d63,#5fc4ca);--tbg:light-dark(#e5f1f1,#11302f);--bad:light-dark(#b3261e,#ff8f85);--badbg:light-dark(#fbeae8,#3b1d1b);--card:light-dark(#fff,#111c1f);--soft:light-dark(#f4f6f6,#152225)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:#0b5d63;color:#fff}
+:root[data-theme=dark] header{background:#0a464b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0a464b}}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:10px 0 0;max-width:68ch;color:#d4ebec}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-inline:max(5vw,16px)}
+nav a{flex:none;display:block;padding:13px 14px 11px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--t)}
+nav a span{font-size:13px;color:var(--t);margin-left:4px}
+</style>
+<header class="band"><div class="wrap">
+<h1>QCM Réseaux fixes</h1>
+<p>161 questions de niveau moyen à difficile sur les 4 chapitres du cours et le TD, au format du professeur : quatre choix, une seule bonne réponse. Chaque correction renvoie à la diapo du cours.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#entrainement" id="n-entrainement">Entraînement</a>
+<a href="#examen" id="n-examen">Examen blanc</a>
+<a href="#fiches" id="n-fiches">Fiches de résumé</a>
+<a href="#erreurs" id="n-erreurs">Mes erreurs<span id="errn"></span></a>
+</div></nav>
+
+<style>
+.view[hidden]{display:none}
+.train{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.train{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:500}
+.tag.d{background:var(--tbg);color:var(--t)}
+.qtext{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(21px,2.6vw,27px);line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:13px 14px;min-height:52px;font-size:16px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--t)}
+.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-size:14px}
+.opt.sel{border-color:var(--t);background:var(--tbg)}.opt.sel b{background:var(--t);color:var(--bg)}
+.opt.ok{border-color:var(--t);background:var(--tbg)}.opt.ok b{background:var(--t);color:var(--bg)}
+.opt.ko{border-color:var(--bad);background:var(--badbg)}.opt.ko b{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.6}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--soft)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--t)}.fb.ko strong{color:var(--bad)}
+.fb p{margin:0}.fb small{display:block;margin-top:8px;color:var(--mut);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--rule);background:var(--card);font-weight:500}
+.btn.p{background:var(--t);border-color:var(--t);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{color:var(--mut);font-size:13px;margin-left:auto}
+aside h3{font-size:20px;margin:0 0 10px}
+aside section+section{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:7px 13px;border-radius:99px;border:1.5px solid var(--rule);background:var(--card);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lbl{font-size:13px;color:var(--mut);margin:12px 0 6px}
+.prog{display:grid;gap:12px}
+.pr div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.pr span{color:var(--mut);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--t);border-radius:4px}
+.score{font-family:"Libre Caslon Text",Georgia,serif;font-size:40px;line-height:1}
+.score small{font:14px Inter,sans-serif;color:var(--mut);display:block;margin-top:6px}
+.empty{padding:28px;border:1.5px dashed var(--rule);border-radius:10px;color:var(--mut)}
+</style>
+<main>
+<section class="view band" id="v-entrainement"><div class="wrap train">
+<div>
+<div id="card"></div>
+</div>
+<aside>
+<section>
+<h3>Choisir les questions</h3>
+<div class="lbl">Partie</div>
+<div class="chips" id="f-ch"></div>
+<div class="lbl">Niveau</div>
+<div class="chips" id="f-lv"></div>
+<div class="lbl">Filtre</div>
+<div class="chips"><button class="chip" id="f-err" aria-pressed="false">Seulement mes erreurs</button></div>
+</section>
+<section>
+<h3>Série en cours</h3>
+<div class="score" id="sess">0 / 0<small>bonnes réponses</small></div>
+</section>
+<section>
+<h3>Maîtrise par partie</h3>
+<div class="prog" id="prog"></div>
+<p class="lbl">Une question compte comme maîtrisée quand ta dernière réponse est juste. La progression reste dans ce navigateur.</p>
+</section>
+</aside>
+</div></section>
+
+<style>
+.exhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.exhead h2{font-size:clamp(28px,4vw,40px)}
+.exhead p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.timer{font-variant-numeric:tabular-nums;font-size:15px;color:var(--mut)}
+.exq{padding:22px 0;border-top:1px solid var(--rule)}
+.exq h3{font-size:19px;line-height:1.35;margin:4px 0 14px}
+.exq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.exres{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding:22px 24px;border-radius:12px;background:var(--tbg);margin-bottom:10px}
+.exres .score{font-size:56px;color:var(--t)}
+.exbars{flex:1;min-width:240px;display:grid;gap:8px}
+</style>
+<section class="view band" id="v-examen" hidden><div class="wrap">
+<div class="exhead">
+<div><h2>Examen blanc</h2><p>20 questions tirées au hasard : 4 par partie (ch. 1 à 4 et calculs), dans l'ordre du cours, comme une feuille de QCM. Réponds à tout, puis corrige ta copie.</p></div>
+<div class="row" style="margin:0"><span class="timer" id="timer">00:00</span><button class="btn" id="ex-new">Nouveau sujet</button></div>
+</div>
+<div id="exres"></div>
+<div id="exlist"></div>
+<div class="row"><button class="btn p" id="ex-fix">Corriger ma copie</button><span class="hint" id="ex-left"></span></div>
+</div></section>
+
+<style>
+.fnav{display:flex;gap:8px;margin-bottom:8px}
+.fnav button{flex:none}
+.fiche{padding-top:34px;margin-top:30px;border-top:2px solid var(--ink)}
+.fiche:first-of-type{border-top:0;margin-top:0;padding-top:14px}
+.fiche>h2{font-size:clamp(28px,4vw,40px)}
+.fiche>p.src{color:var(--mut);font-size:14px;margin:8px 0 0}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0 26px}
+.kf div{background:var(--bg);padding:14px 16px}
+@media(max-width:900px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kf b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05;color:var(--t)}
+.kf span{font-size:14px;color:var(--mut)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 40px}
+.blocks h3{font-size:21px;margin-bottom:8px}
+.blocks ul{margin:0;padding-left:1.1em}
+.blocks li{margin:4px 0}
+.wide{grid-column:1/-1}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0}
+.steps div{flex:1 1 130px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;position:relative}
+.steps div b{display:block;font-size:15px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bars i{display:block;height:14px;background:var(--t);border-radius:3px;min-width:3px}
+.bars span:last-child{font-variant-numeric:tabular-nums}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--soft);border-radius:8px;padding:12px 14px;line-height:1.8}
+mark{background:var(--tbg);color:var(--t);padding:0 3px;border-radius:3px}
+</style>
+<section class="view band" id="v-fiches" hidden><div class="wrap">
+<div class="fnav scroll" id="fnav">
+<button class="btn" data-go="f1">Ch. 1</button><button class="btn" data-go="f2">Ch. 2</button><button class="btn" data-go="f3">Ch. 3</button><button class="btn" data-go="f4">Ch. 4</button><button class="btn" data-go="f5">Calculs</button>
+</div>
+
+<article class="fiche" id="f1">
+<h2>Ch. 1 — Introduction générale et supports filaires</h2>
+<p class="src">CM1 (diapos 1–30) + notions du TD : débit, haut débit, fibre en Mauritanie, câbles sous-marins, coaxial, paire torsadée, fibre optique.</p>
+<div class="kf">
+<div><b>&gt; 256 kbit/s</b><span>seuil du haut débit (en général &gt; 512 kbit/s)</span></div>
+<div><b>≈ 6 000 km</b><span>de fibre en Mauritanie, le long des axes routiers</span></div>
+<div><b>17 000 km</b><span>câble sous-marin ACE, atterrit à Nouakchott</span></div>
+<div><b>8/125 µm</b><span>fibre monomode (multimode : 62,5/125 ou 50/125)</span></div>
+</div>
+<div class="blocks">
+<div><h3>Le débit</h3><ul>
+<li>Quantité d'information transmise sur un canal pendant un intervalle de temps ; s'exprime en <mark>kbps</mark> (bits, pas octets : 1 octet = 8 bits).</li>
+<li><b>Réception</b> (download) : opérateur → ordinateur. C'est le plus important ; une offre « 20 Méga » parle de la réception.</li>
+<li><b>Émission</b> (upload) : ordinateur → extérieur, très inférieur (ex. 1 Méga).</li>
+<li>La différence de débit se voit sur les gros fichiers, pas sur l'affichage d'une page (quelques centièmes de seconde).</li>
+<li>Uplink = terminal → station ; downlink = station → terminal.</li>
+</ul></div>
+<div><h3>Haut débit</h3><ul>
+<li>Plus rapide que le modem analogique (56 kb/s) et le RNIS (1× ou 2× 64 kb/s).</li>
+<li>Haut débit : <mark>&gt; 256 kbit/s</mark>, en général &gt; 512 kbit/s, soit ≈ 9× une ligne téléphonique.</li>
+<li>Offres actuelles : 20–28 Méga en ADSL, 100–200 Méga en fibre FTTH.</li>
+<li>Usages : streaming, partage de fichiers, e-administration, visio, jeux en ligne, TV HD, télétravail.</li>
+</ul></div>
+<div><h3>Architecture et métriques (TD)</h3><ul>
+<li>Boucle locale : abonné ↔ DSLAM/OLT. <b>Collecte (backhaul)</b> : DSLAM/OLT → cœur de réseau.</li>
+<li>Switch Ethernet = couche 2 (adresses MAC). Routeur = couche 3 (IP de destination + table de routage).</li>
+<li>Throughput = débit utile observé. <b>BER</b> = bits erronés / bits transmis.</li>
+<li>E-Line = liaison louée Ethernet point-à-point avec débit garanti.</li>
+</ul></div>
+<div><h3>La fibre en Mauritanie</h3><ul>
+<li>≈ 6 000 km le long des axes (NKC–Aleg–Kiffa–Aïoun–Néma–Bassiknou ; NKC–Rosso–Kaédi–Sélibabi–Kiffa ; NKC–Akjoujt–Atar–Choum–Zouérate ; Sangrafa–Tidjikja) + ≈ 900 km de boucles urbaines (NKC, NDB, Kiffa, Rosso, Sélibabi, Kaédi).</li>
+<li><b>Mauritel</b> : 24 FO enterrées sur 480 km NKC–NDB ; 2 FO du câble OMVS (≈ 450 km) ; NKC–Boutilimit–Aleg–Kiffa–Aïoun–Kobeni (&gt; 1 500 km).</li>
+<li><b>OMVS</b> : câbles de garde à FO sur lignes HT — NKC–Rosso ≈ 208 km, Rosso–Podor–Kaédi–Matam ≈ 304 km.</li>
+<li><b>SOMELEC</b> : câble aérien sur lignes HT, NKC–NDB ≈ 455 km. <b>SNIM</b> : NDB–Choum–Zouérate 665 km, le long du chemin de fer.</li>
+<li><b>WARCIP</b> : NKC–Akjoujt–Atar–Choum, Aïoun–Néma, Rosso–Bogué–Sélibabi–Kiffa ; boucle de 144 FO à Nouakchott (IMT, Université, station SOGEM).</li>
+</ul></div>
+<div><h3>Câbles sous-marins</h3><ul>
+<li><b>ACE</b> (Africa Coast to Europe) : ≈ 17 000 km, 21 atterrissements de Penmarch (France) à Cape Town ; Nouakchott = n° 4. Système Omnibus et Express.</li>
+<li><b>ELLALINK</b> : Europe (Sines/Lisbonne) ↔ Brésil (Fortaleza) ; Nouadhibou en projet sur la carte.</li>
+<li>Côte ouest : SAT3/SAFE, MainOne, GLO-1, WACS, ACE, SAex, WASACE, SACS. Côte est : SEAS, TEAMs, Seacom, Lion/Lion2, EASSy, BRICS. Méditerranée : SEA-ME-WE 4, I-ME-WE, EIG.</li>
+</ul></div>
+<div><h3>Coaxial et paire torsadée</h3><ul>
+<li>Choisir un support = vitesse, distance, coût, face au climat, aux obstacles, aux interférences et au bruit.</li>
+<li><b>Coaxial</b> : 1<sup>er</sup> support des LAN ; plus de BP et de protection EM que la paire, ≈ 10 Mbit/s sur 1 km. RG-8/U 50 Ω Ethernet épais, RG-58/U 50 Ω Ethernet fin, RG-59/U 75 Ω TV câble.</li>
+<li><b>Paire torsadée</b> : deux fils en hélice pour limiter interférences et diaphonie. Support historique du téléphone ; quelques kbit/s en longue distance, Mbit/s–Gbit/s en LAN.</li>
+<li>Blindage : <b>UTP</b> (non blindé, le plus utilisé), STP (tresse), FTP (feuille d'aluminium), SFTP (les deux).</li>
+<li>Affaiblissement (dB/km) et diaphonie <b>NEXT</b> augmentent avec la fréquence et la longueur ; NEXT augmente aussi aux connecteurs RJ45.</li>
+</ul></div>
+<div class="wide"><h3>Fibre optique : structure et types</h3>
+<p style="margin:0 0 10px">Cœur en silice ; la gaine optique a un indice <b>inférieur</b> et confine la lumière. Média conseillé par l'ISO et l'EIA/TIA pour les backbones. Propagation <b>unidirectionnelle</b> : une liaison = 2 fibres. Sources : LED (0,1 mW) ou laser ILD (0,5 mW, infrarouge) ; la monomode n'utilise que le laser.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Principe</th><th>Bande passante</th><th>Usage</th></tr></thead><tbody>
+<tr><td>Multimode à saut d'indice</td><td>Cœur large, grande dispersion</td><td>20–300 MHz·km</td><td>Peu utilisée</td></tr>
+<tr><td>Multimode à gradient d'indice</td><td>Indice décroissant du centre vers la périphérie : trajectoire sinusoïdale ; 62,5 ou 50 µm</td><td>600–3000 MHz·km</td><td>La plus employée en LAN</td></tr>
+<tr><td>Monomode (8/125)</td><td>Cœur ≈ longueur d'onde, propagation quasi directe (~50 km)</td><td>&gt; 10 GHz</td><td>WAN ; onéreuse, rayon de courbure élevé</td></tr>
+</tbody></table></div></div>
+<div><h3>Sources : DEL ou laser</h3>
+<div class="scroll"><table><thead><tr><th></th><th>DEL</th><th>Laser</th></tr></thead><tbody>
+<tr><td>Mode</td><td>Multimode</td><td>Multi ou monomode</td></tr>
+<tr><td>Fenêtre</td><td>800–900 / 1250–1350 nm</td><td>1300 / 1550 nm</td></tr>
+<tr><td>Bande passante</td><td>&lt; 200 MHz</td><td>&gt; 1 GHz</td></tr>
+<tr><td>Distance</td><td>Courte</td><td>Longue</td></tr>
+<tr><td>Température</td><td>Sensibilité moyenne</td><td>Très sensible</td></tr>
+<tr><td>Durée de vie</td><td>100 000 h</td><td>10 000 h</td></tr>
+<tr><td>Coût</td><td>Faible</td><td>Élevé</td></tr>
+</tbody></table></div></div>
+<div><h3>Grandeurs de la fibre (TD)</h3><ul>
+<li>Fenêtre <b>1550 nm</b> : atténuation la plus faible en monomode.</li>
+<li>Atténuation linéique : <mark>dB/km</mark>. Dispersion chromatique : <mark>ps/(nm·km)</mark>. Produit BP × longueur (multimode) : <mark>MHz·km</mark>.</li>
+<li>Puissance : <mark>dBm</mark> ; 0 dBm = 1 mW, +10 dBm = 10 mW, −30 dBm = 1 µW.</li>
+<li><b>WDM</b> = multiplexage en longueur d'onde. Face au cuivre : bande passante plus élevée et immunité CEM.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="fiche" id="f2">
+<h2>Ch. 2 — Supports immatériels : hertzien et satellite</h2>
+<p class="src">CM2 (diapos 1–15). Attention : la bande des faisceaux hertziens varie selon la diapo (2–40 GHz, 1–86 GHz, 2–30 GHz). Lis bien l'énoncé.</p>
+<div class="kf">
+<div><b>4–6 GHz</b><span>bande hertzienne la plus utilisée</span></div>
+<div><b>≈ 100 km</b><span>portée d'un faisceau hertzien sans relais</span></div>
+<div><b>36 000 km</b><span>orbite géostationnaire (GEO)</span></div>
+<div><b>500 / 36 MHz</b><span>BP d'un satellite / largeur d'un répéteur</span></div>
+</div>
+<div class="blocks">
+<div><h3>Supports immatériels</h3><ul>
+<li>Systèmes « à vue directe » : <b>infrarouge</b> (LAN), <b>laser</b>, <b>faisceaux hertziens</b> (2–40 GHz, 4–6 GHz la plus utilisée ; directifs mais restent de la diffusion → problème de <b>sécurité</b>).</li>
+<li>Diffusion d'ondes haute fréquence (LAN) et <b>satellites</b> (500 MHz partagés entre répéteurs de 36 MHz).</li>
+<li>Atténuation comparée : coaxial ≈ 60 dB/km, guide circulaire ≈ 2 dB/km, fibre ≈ 0,5 dB/km.</li>
+</ul>
+<div class="bars" aria-label="Atténuation par support">
+<div><span>Câble coaxial</span><i style="width:100%"></i><span>60 dB/km</span></div>
+<div><span>Guide circulaire</span><i style="width:3.3%"></i><span>2 dB/km</span></div>
+<div><span>Fibre optique</span><i style="width:0.8%"></i><span>0,5 dB/km</span></div>
+</div></div>
+<div><h3>Faisceau hertzien : principe</h3><ul>
+<li>Transmission numérique, mono- ou bidirectionnelle, généralement permanente, entre <b>deux sites fixes</b> ; porteuses de 1 à 86 GHz (micro-ondes) concentrées par des antennes directives.</li>
+<li>Sensible aux obstacles (relief, végétation, bâtiments), à la réfractivité de l'atmosphère et au climat, aux perturbations EM et interférences.</li>
+<li>Usages : diffusion, liaison de stations mobiles, liaison haut débit entre deux entités éloignées.</li>
+<li>Antenne au <b>foyer d'une parabole</b> : faisceau parallèle concentré → moins de dispersion, puissance d'émission réduite ; en réception, tout converge au foyer.</li>
+</ul></div>
+<div><h3>Avantages et inconvénients</h3><ul>
+<li>+ Pas de support physique : idéal pour les mobiles (piétons, voitures, bateaux, trains, avions) et la diffusion (un émetteur, plein de récepteurs : moins cher que câbler une ville).</li>
+<li>− Partage du spectre : <b>gestion stricte des fréquences</b>, une bande allouée par système.</li>
+<li>− Confidentialité : interception possible en espace libre → <b>cryptage</b>.</li>
+<li>Exemples : radiodiffusion AM/FM, télédiffusion, talkie-walkie, VHF avions/bateaux, FH, téléphonie sans fil et mobile, Wi-Fi.</li>
+</ul></div>
+<div><h3>Bandes, distance et relais</h3>
+<div class="scroll"><table><thead><tr><th>Bandes</th><th>Emploi</th></tr></thead><tbody>
+<tr><td>7 et 8 GHz</td><td>Longues distances (25–50 km)</td></tr>
+<tr><td>11, 13, 15 GHz</td><td>Portées plus longues, limitées par les précipitations</td></tr>
+<tr><td>18 à 38 GHz</td><td>Liaisons courtes, cellulaire urbain dense (0–10 km)</td></tr>
+</tbody></table></div>
+<ul>
+<li>Portée jusqu'à ≈ 100 km, au-delà : <b>relais</b>. Passif = simple réflecteur (relief, vallée). Actif = signal remis en forme, amplifié, retransmis.</li>
+<li>Bandes 2–30 GHz, débits ≈ 155 Mbit/s.</li>
+</ul></div>
+<div><h3>Zone de Fresnel</h3><ul>
+<li>Pour une transmission en espace libre, l'<b>ellipsoïde de Fresnel</b> doit être complètement dégagé : il fixe la hauteur minimale des antennes.</li>
+</ul>
+<div class="formula">R = 17,3 · √( d(D − d) / (D · f) )<br>r = √( d₁·d₂ / (d₁ + d₂) × λ )<br><span style="font-family:Inter,sans-serif;font-size:14px;color:var(--mut)">D et d en km, f en GHz, R en m. R est maximal au milieu (d = D/2) et nul aux antennes. Exemple : D = 30 km, f = 10 GHz → R ≈ 15 m.</span></div></div>
+<div><h3>Satellites et VSAT</h3><ul>
+<li>Relais terrestres difficiles sur longue distance (transocéanique) → satellites relais dès les années 1960.</li>
+<li><b>Voie montante</b> : station → satellite ; le satellite est un <b>simple répéteur</b> (régénère, réémet) ; <b>voie descendante</b> : satellite → Terre. Segment spatial / segment terrestre.</li>
+<li>GEO en orbite équatoriale, cône de 120° : <b>3 satellites</b> couvrent la Terre sauf les pôles. Usages : diffusion, point-à-point, haut débit (500 MHz).</li>
+<li>Point nodal → plusieurs voies montantes en compétition : <b>FDMA</b> (sous-bandes de fréquence), <b>TDMA</b> (porteuse commune, tranches de temps, synchronisation), <b>CDMA</b> (un code par voie, émission simultanée, décodage).</li>
+</ul></div>
+<div class="wide"><h3>GEO, MEO, LEO</h3><p style="margin:0 0 8px">Les orbites MEO et LEO ont été définies à cause du temps de propagation des GEO.</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>GEO</th><th>MEO</th><th>LEO</th></tr></thead><tbody>
+<tr><td>Altitude</td><td>36 000 km</td><td>2 000 – 12 000 km</td><td>800 – 2 000 km</td></tr>
+<tr><td>Orbite / plan</td><td>Circulaire, équatorial</td><td>Elliptique ou circulaire, quelconque</td><td>Elliptique ou circulaire, quelconque</td></tr>
+<tr><td>Temps Terre–satellite</td><td>240 ms</td><td>110 – 150 ms</td><td>≈ 50 ms</td></tr>
+<tr><td>Permanence</td><td>Oui : 3 satellites (sauf pôles)</td><td>Non : orbite défilante, constellation</td><td>Non : orbite défilante, constellation</td></tr>
+<tr><td>Applications</td><td>Téléphonie fixe, TV, données</td><td>Téléphonie mobile, données</td><td>Téléphonie mobile, données</td></tr>
+<tr><td>Débit</td><td>Jusqu'à 155 Mbit/s</td><td>9,6 – 38 kbit/s</td><td>2,4 kbit/s – 155 Mbit/s</td></tr>
+</tbody></table></div></div>
+</div>
+</article>
+
+<article class="fiche" id="f3">
+<h2>Ch. 3 — Technologies d'accès fixe haut débit</h2>
+<p class="src">CM3 (diapos 1–14) : ADSL, VDSL2, fibre, satellite, récapitulatif xDSL. La distance affaiblit le signal : seule la FTTH garantit un vrai haut débit.</p>
+<div class="kf">
+<div><b>13,7 Mb/s</b><span>débit maximal ADSL (cours)</span></div>
+<div><b>70 / 40 dB</b><span>au-delà : plus d'internet HD / plus de TV</span></div>
+<div><b>120 / 60 Mb/s</b><span>VDSL2 descendant / montant</span></div>
+<div><b>1,6 km</b><span>au-delà, VDSL2 ≈ ADSL2+ (rentable ≤ 1 500 m)</span></div>
+</div>
+<div class="blocks">
+<div><h3>ADSL</h3><ul>
+<li>Utilise la ligne téléphonique, indépendamment du service voix. Bande divisée en <b>3</b> : voix, upload, download.</li>
+<li>Jusqu'à 13,7 Mb/s ; affaiblissement en dB : <b>&gt; 70 dB</b> → pas d'internet haut débit (limite d'éligibilité), <b>&gt; 40 dB</b> → pas de TV par internet.</li>
+<li>Plus on est proche du central, plus le débit est élevé. ADSL2+ ≈ 24 Mb/s près du central, rejoint l'ADSL vers 2,5–3 km.</li>
+<li>Installation : prise RJ11 → <b>filtre</b> → téléphone / modem → PC et décodeur TV.</li>
+<li>+ téléphonie fixe, TV, multimédia, vidéo à la demande. − signal atténué avec la distance.</li>
+</ul></div>
+<div><h3>VDSL2</h3><ul>
+<li>Cuivre téléphonique classique ; jusqu'à <b>120 Mb/s</b> descendant, <b>60 Mb/s</b> montant.</li>
+<li>Très rapide près du central, mais au-delà de <b>1,6 km</b> même débit que l'ADSL2+ ; avantageux seulement jusqu'à 1 500 m.</li>
+<li>Coût de déploiement ≈ <b>10 fois</b> plus faible que la fibre ; particuliers et PME. Très déployé en Belgique, délaissé en France au profit de la fibre.</li>
+</ul></div>
+<div><h3>Fibre optique (vue du ch. 3)</h3><ul>
+<li>Fil de verre ou plastique qui conduit la lumière : insensible aux perturbations électriques (CEM).</li>
+<li>Jusqu'à <b>200 Mbit/s</b> en réception (≈ 4× l'ADSL), fichiers jusqu'à 100× plus vite ; débit stable jusqu'à <b>10 km</b> du central.</li>
+<li>+ sécurité, stabilité (pas de perte de paquets), évolutive. − coût élevé : rentable surtout en zone dense.</li>
+</ul></div>
+<div><h3>Internet par satellite</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Avantages</th><th>Inconvénients</th></tr></thead><tbody>
+<tr><td>Unidirectionnel (remontée terrestre, peu utilisé)</td><td>Installation économique et facile ; accès sous toute la couverture</td><td>Ligne téléphonique et abonnement FAI obligatoires ; connexion non permanente ; ping élevé</td></tr>
+<tr><td>Bidirectionnel (le plus répandu)</td><td>Débit rapide ; pas de ligne téléphonique ; accès sous toute la couverture</td><td>Installation onéreuse ; volume limité selon l'offre ; ping élevé</td></tr>
+</tbody></table></div></div>
+<div class="wide"><h3>Récapitulatif xDSL</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Techno</th><th>Signification</th><th>Mode</th><th>Descendant</th><th>Montant</th><th>Distance</th></tr></thead><tbody>
+<tr><td>HDSL</td><td>High bit rate DSL</td><td>Symétrique, 2B1Q, annulation d'écho</td><td>1,5 Mbps</td><td>1,5 Mbps</td><td>4,5 km</td></tr>
+<tr><td>SDSL</td><td>Symmetric DSL</td><td>Symétrique, 2B1Q, annulation d'écho</td><td>768 kbps</td><td>768 kbps</td><td>3,6 km</td></tr>
+<tr><td>HDSL2</td><td>High bit rate DSL 2</td><td>Symétrique, 2B1Q, annulation d'écho</td><td>1,5 Mbps</td><td>1,5 Mbps</td><td>4,5 km</td></tr>
+<tr><td>ADSL</td><td>Asymmetric DSL</td><td>Asymétrique, CAP / FDM</td><td>1,5 – 9 Mbps</td><td>16 – 640 kbps</td><td>5,4 km</td></tr>
+<tr><td>RADSL</td><td>Rate Adaptive DSL</td><td>Asymétrique, CAP / FDM</td><td>0,6 – 7 Mbps</td><td>0,128 – 1 Mbps</td><td>5,4 km</td></tr>
+<tr><td>VDSL</td><td>Very high data rate DSL</td><td>Asymétrique, CAP / FDM</td><td>13 – 53 Mbps</td><td>1,5 – 2,3 Mbps</td><td>1,5 km</td></tr>
+</tbody></table></div>
+<p style="margin:8px 0 0;color:var(--mut);font-size:14px">Règle à retenir : sur cuivre, plus le débit monte, plus la portée baisse.</p></div>
+</div>
+</article>
+
+<article class="fiche" id="f4">
+<h2>Ch. 4 — FTTx et GPON</h2>
+<p class="src">CM4 (diapos 80–103) : très haut débit, sigles FTTx, OLT/ONT/coupleur, P2P et PON, GPON, WDM-PON, équipements.</p>
+<div class="kf">
+<div><b>50 / 5 Mbit/s</b><span>très haut débit : download / upload minimum</span></div>
+<div><b>64</b><span>abonnés max par arbre GPON</span></div>
+<div><b>2488 / 1244</b><span>Mb/s partagés, descendant / montant</span></div>
+<div><b>1490 / 1310 nm</b><span>longueurs d'onde GPON ↓ / ↑ ; portée typique 20 km</span></div>
+</div>
+<div class="blocks">
+<div><h3>Pourquoi la fibre</h3><ul>
+<li>Haute bande passante ; faible atténuation (longues distances sans répéteurs) ; légère et fine ; pas de conducteur métallique (ni mise à la terre, ni diaphonie) ; passive (pas d'alimentation) ; difficile à piquer (très sûre) ; peu coûteuse.</li>
+<li>2 400 paires de cuivre ≈ 100 Gbps sur 1 km, contre <b>1 fibre &gt; 50 Tbps sur &gt; 5 000 km</b>.</li>
+</ul></div>
+<div><h3>Les sigles FTTx</h3><ul>
+<li><b>FTTH</b> : jusqu'aux prises murales de l'abonné. <b>FTTO</b> : idem pour les entreprises. <b>FTTP</b> : jusqu'aux locaux (premises).</li>
+<li><b>FTTB</b> : pied d'immeuble, puis cuivre. <b>FTTC</b> : sous-répartiteur, puis cuivre en <b>VDSL2</b>. <b>FTTCab</b> : sous-répartiteur (cabinet).</li>
+<li><b>FTTN</b> : quartier / nœud (répartiteur). <b>FTTS</b> : rue. <b>FTTLA</b> : dernier amplificateur (réseaux câblés).</li>
+<li>Quatre grandes familles : FTTN, FTTC, FTTB, FTTH. Plus la fibre s'arrête loin, plus le cuivre est long.</li>
+</ul></div>
+<div><h3>Équipements actifs et passifs</h3><ul>
+<li><b>OLT</b> : actif, au central (NRO). <b>ONT</b> : actif, chez l'abonné. <b>Coupleur</b> : passif, relie plusieurs ONT à un OLT.</li>
+<li>Sens descendant : chaque abonné ne reçoit que ce qui le concerne. Sens montant : l'OLT doit distinguer les signaux de chaque ONT.</li>
+</ul></div>
+<div><h3>P2P ou PON</h3><ul>
+<li><b>P2P (FTTH dédié)</b> : une fibre par abonné jusqu'au NRO ; la plus évolutive, le FAI contrôle les débits ; plus chère, freins administratifs (syndic, copropriété) ; 100 Mb/s – 1 Gb/s. Côté central : un <b>switch</b> actif.</li>
+<li><b>PON (fibre partagée)</b> : coupleur en amont ; moins coûteux, mais débit difficile à ajuster ; 100 Mb/s ou 1 Gb/s partagés entre les clients du même point.</li>
+<li><b>WDM-PON</b> : une longueur d'onde dédiée par abonné, ≈ 1 Gb/s dédié dans les deux sens, portée supérieure au GPON ; émergent.</li>
+</ul></div>
+<div class="wide"><h3>Architecture GPON du cours</h3>
+<div class="steps">
+<div><b>Dorsale Internet</b>fibre 10 Gb/s</div>
+<div><b>NRO</b>nœud de raccordement optique, OLT</div>
+<div><b>1 fibre = 1 arbre</b>2,5 Gb/s pour 64 clients, upload 1244 Mb/s</div>
+<div><b>PM</b>point de mutualisation, coupleur passif</div>
+<div><b>Logements</b>2,5 Gb/s mutualisés, ONT</div>
+</div>
+<ul>
+<li>Jusqu'à <b>64 abonnés par arbre</b> ; 2488 Mb/s ↓ et 1244 Mb/s ↑ partagés (64 abonnés saturant tous : ≈ 38,9 Mb/s chacun).</li>
+<li>On vend des offres de plusieurs centaines de Mb/s : risque de saturation le soir statistiquement quasi nul.</li>
+<li>Monter en débit = changer <b>simultanément l'OLT et les ONT</b> de chaque abonné.</li>
+<li>Topologies de base : anneau, maillage, étoile, <b>arbre</b> (celle du PON).</li>
+</ul></div>
+<div class="wide"><h3>GPON, GE-PON, point-à-point</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>GPON actuel</th><th>GPON suivant</th><th>GE-PON actuel</th><th>GE-PON suivant</th><th>Point-à-point</th></tr></thead><tbody>
+<tr><td>Descendant</td><td>2,4 Gbps total</td><td>10 Gbps total</td><td>1,2 Gbps total</td><td>10 Gbps total</td><td>100–1000 Mbps / abonné</td></tr>
+<tr><td>Montant</td><td>1,2 Gbps total</td><td>10 Gbps total</td><td>1,2 Gbps total</td><td>10 Gbps total</td><td>100–1000 Mbps / abonné</td></tr>
+<tr><td>Distance typique</td><td>20 km</td><td>20 km</td><td>20 km</td><td>20 km</td><td>20 km</td></tr>
+<tr><td>λ (nm) ↓ / ↑</td><td>1490 / 1310</td><td>1577 / 1270</td><td>1550 / 1310</td><td>1577 / 1270</td><td>1550 / 1310</td></tr>
+</tbody></table></div></div>
+<div class="wide"><h3>Chaîne d'équipements FTTH</h3>
+<div class="steps">
+<div><b>ODF</b>répartiteur 144 FO au NRO</div>
+<div><b>Boîte de jonction</b>24 / 72 / 144 FO</div>
+<div><b>SRO</b>sous-répartiteur optique</div>
+<div><b>Splitter SC/APC</b>1×4 … 1×64</div>
+<div><b>Boîte pied d'immeuble</b></div>
+<div><b>Boîte d'étage</b>câble 1FO / 2FO</div>
+<div><b>PTO</b>prise terminale optique, puis ONT</div>
+</div>
+<ul>
+<li>Connecteurs : <b>LC</b> et <b>SC</b> (1 fibre), <b>MPO</b> (12 fibres en ruban). Câbles : tube à structure libre (loose buffer), câble ruban.</li>
+<li>ONU/ONT : ports RJ11 (téléphone), RJ45 (données), entrée fibre monomode. Autres : armoires de distribution (splitters), boîtiers d'épissure (splice closure).</li>
+</ul></div>
+</div>
+</article>
+
+<article class="fiche" id="f5">
+<h2>Calculs — Bilan de liaison optique</h2>
+<p class="src">TD, exercice 2. En dB on additionne les pertes ; en dBm on parle d'une puissance absolue (0 dBm = 1 mW).</p>
+<div class="blocks">
+<div><h3>Formules</h3>
+<div class="formula">Budget = P<sub>tx</sub> − P<sub>rx,min</sub><br>Pertes fixes = n<sub>c</sub>·L<sub>c</sub> + n<sub>é</sub>·L<sub>é</sub> (+ splitter) + M<br>d<sub>max</sub> = (Budget − pertes fixes) / α<br>P<sub>rx</sub> = P<sub>tx</sub> − (α·d + connecteurs + épissures)<br>Marge résiduelle = P<sub>rx</sub> − P<sub>rx,min</sub></div>
+<ul>
+<li>La marge système M absorbe vieillissement, réparations et variations ; ce n'est pas une perte physique.</li>
+<li>Connecteurs et épissures = pertes <b>fixes</b>, indépendantes de la longueur.</li>
+<li>La liaison fonctionne si P<sub>rx</sub> ≥ P<sub>rx,min</sub> (avec la marge).</li>
+</ul></div>
+<div><h3>Corrigé de l'exercice 2 du TD</h3>
+<p style="margin:0 0 8px;color:var(--mut);font-size:14px">P<sub>tx</sub> = +2 dBm, P<sub>rx,min</sub> = −26 dBm, α = 0,25 dB/km, 2 connecteurs × 0,5 dB, 8 épissures × 0,1 dB, M = 3 dB.</p>
+<div class="steps" style="flex-direction:column">
+<div><b>a) Budget</b>2 − (−26) = 28 dB</div>
+<div><b>b) Pertes fixes + marge</b>2×0,5 + 8×0,1 + 3 = 4,8 dB</div>
+<div><b>c) Distance maximale</b>(28 − 4,8) / 0,25 = 92,8 km</div>
+<div><b>d) À 40 km</b>pertes = 10 + 1,8 = 11,8 dB → P<sub>rx</sub> = −9,8 dBm ; marge résiduelle = −9,8 − (−26) = 16,2 dB (13,2 dB au-delà des 3 dB exigés)</div>
+<div><b>e) Avec splitter 10,5 dB</b>(28 − 4,8 − 10,5) / 0,25 = 50,8 km</div>
+</div></div>
+</div>
+</article>
+</div></section>
+
+<style>
+.errs{display:grid;gap:0}
+.err{padding:20px 0;border-top:1px solid var(--rule)}
+.err h3{font-size:19px;line-height:1.35;margin:6px 0 10px}
+.err p{margin:4px 0}
+.err .good{color:var(--t);font-weight:600}
+</style>
+<section class="view band" id="v-erreurs" hidden><div class="wrap">
+<div class="exhead"><div><h2>Mes erreurs</h2><p>Les questions dont ta dernière réponse était fausse, avec la bonne réponse et l'explication. Refais-les jusqu'à ce que la liste soit vide.</p></div>
+<div class="row" style="margin:0"><button class="btn p" id="er-go">M'entraîner sur ces questions</button><button class="btn" id="er-reset">Effacer ma progression</button></div></div>
+<div class="errs" id="erlist"></div>
+</div></section>
+</main>
+
+<script>
+{
+const Q=[
+// ===== Chapitre 1 — Introduction générale & supports filaires =====
+{id:"c1-01",c:1,l:1,q:"Le débit d’une connexion se définit comme :",o:["La distance maximale entre l’abonné et le central","La quantité d’information transmise sur un canal pendant un intervalle de temps donné","Le nombre d’abonnés raccordés à un même équipement","La puissance du signal reçu, exprimée en dBm"],a:1,e:"Définition du cours : quantité d’informations transmise via un canal de communication selon un intervalle de temps donné ; elle s’exprime généralement en kbps.",s:"CM1 · diapo 3"},
+{id:"c1-02",c:1,l:1,q:"Une offre d’abonnement annoncée « 20 Méga » désigne en général :",o:["Le débit en émission","La somme des débits émission + réception","Le débit en réception","Le débit garanti en heure de pointe"],a:2,e:"Les 20 Méga concernent le débit de réception ; le débit en émission est très inférieur (par exemple 1 Méga), ce qui suffit le plus souvent.",s:"CM1 · diapo 3"},
+{id:"c1-03",c:1,l:1,q:"Le débit en émission correspond au transfert de données :",o:["De l’ordinateur de l’abonné vers l’extérieur","De l’opérateur vers l’ordinateur de l’abonné","Entre deux routeurs du cœur de réseau","Entre le satellite et la station terrestre"],a:0,e:"Émission = upload : de votre ordinateur vers l’extérieur. Réception = download : de l’opérateur vers votre ordinateur.",s:"CM1 · diapo 3"},
+{id:"c1-04",c:1,l:2,q:"Pour un usage classique (navigation web, téléchargement), quel débit détermine le plus la rapidité perçue ?",o:["Le débit en émission, car c’est lui qui envoie les requêtes","Le débit en réception, car il conditionne l’ouverture des pages et le téléchargement","Les deux ont exactement le même poids","Aucun : seul le nombre de sauts IP compte"],a:1,e:"Le cours insiste : le plus important est le débit en réception ; c’est lui qui fixe la vitesse d’ouverture des pages et de téléchargement.",s:"CM1 · diapo 3"},
+{id:"c1-05",c:1,l:2,q:"Un abonné dispose d’un débit de réception de 8 Mbit/s. Quelle quantité maximale peut-il télécharger en une seconde ?",o:["8 Mo","64 Mo","1 Mo","0,8 Mo"],a:2,e:"Le débit s’exprime en bits par seconde. 1 octet = 8 bits, donc 8 Mbit/s = 1 Mo/s.",s:"CM1 · diapo 3 (unités)"},
+{id:"c1-06",c:1,l:1,q:"Le sens « downlink » d’une liaison d’accès désigne :",o:["Le terminal vers le point d’accès / station de base","Le lien entre deux stations de base","Le cœur de réseau vers Internet","Le point d’accès / station de base vers le terminal"],a:3,e:"Downlink = sens descendant (réseau → terminal). Uplink = sens montant (terminal → point d’accès).",s:"CM1 · schéma Uplink/Downlink"},
+{id:"c1-07",c:1,l:1,q:"Dans une architecture d’accès fixe, quel segment transporte le trafic agrégé des DSLAM/OLT vers le cœur de réseau ?",o:["La boucle locale","Le réseau de collecte (backhaul)","Le réseau domestique de l’abonné","La prise terminale optique"],a:1,e:"La boucle locale relie l’abonné au DSLAM/OLT ; la collecte (backhaul) relie ces nœuds d’accès au cœur de réseau.",s:"TD · Q1"},
+{id:"c1-08",c:1,l:1,q:"Quel équipement achemine les trames à partir des adresses MAC (couche 2 OSI) ?",o:["Le routeur IP","Le serveur DHCP","Le switch Ethernet","Le serveur DNS"],a:2,e:"Le switch travaille en couche 2 (liaison) avec les adresses MAC ; le routeur travaille en couche 3 avec les adresses IP.",s:"TD · Q8"},
+{id:"c1-09",c:1,l:2,q:"Un routeur reçoit un paquet. Sur quoi se base-t-il pour choisir son interface de sortie ?",o:["L’adresse MAC source de la trame","Le numéro de port TCP source","Le niveau de signal optique reçu","L’adresse IP de destination comparée à sa table de routage"],a:3,e:"Le routage IP repose sur l’adresse IP de destination et la table de routage. L’adresse MAC ne sert qu’au saut local (couche 2).",s:"TD · Q9"},
+{id:"c1-10",c:1,l:1,q:"La métrique qui mesure le débit utile réellement obtenu par l’utilisateur final s’appelle :",o:["Le throughput","Le BER","L’OSNR","Le RSSI"],a:0,e:"Throughput = débit utile observé. BER = taux d’erreur binaire, OSNR = rapport signal/bruit optique, RSSI = niveau de signal radio reçu.",s:"TD · Q10"},
+{id:"c1-11",c:1,l:2,q:"Sur une liaison, on compte 5 bits erronés pour 10⁹ bits transmis. Le BER vaut :",o:["5 × 10⁹","5 × 10⁻⁹","2 × 10⁻⁸","10⁻⁹"],a:1,e:"BER = bits erronés / bits transmis = 5 / 10⁹ = 5 × 10⁻⁹.",s:"TD · Q11"},
+{id:"c1-12",c:1,l:2,q:"Une entreprise veut relier son siège et son agence (même ville) par une liaison dédiée avec débit garanti. Quel service convient ?",o:["Un accès GPON résidentiel partagé","Une liaison louée Ethernet E-Line (point-à-point)","Un accès satellite unidirectionnel","Un accès ADSL grand public"],a:1,e:"L’E-Line est un service point-à-point avec débit garanti. Les accès grand public (ADSL, GPON) sont partagés ou best-effort.",s:"TD · Q7"},
+{id:"c1-13",c:1,l:1,q:"Sur la carte des câbles sous-marins africains, Nouakchott est raccordée au câble :",o:["SAT3/SAFE","EASSy","ACE","SEA-ME-WE 4"],a:2,e:"ACE (Africa Coast to Europe) longe la côte ouest et atterrit à Nouakchott. EASSy est sur la côte est, SEA-ME-WE 4 en Méditerranée.",s:"CM1 · diapos 16–17"},
+{id:"c1-14",c:1,l:2,q:"Quel câble de la carte relie la côte est de l’Afrique (et non la côte ouest) ?",o:["WACS","EASSy","MainOne","GLO-1"],a:1,e:"Côte est : SEAS, TEAMs, Seacom, Lion, Lion2, EASSy, BRICS. Côte ouest : SAT3/SAFE, MainOne, GLO-1, WACS, ACE, SAex, WASACE, SACS.",s:"CM1 · diapo 16"},
+{id:"c1-15",c:1,l:1,q:"Selon le cours, une connexion internet est dite « haut débit » lorsqu’elle offre un débit supérieur à :",o:["56 kbit/s","256 kbit/s","20 Mbit/s","50 Mbit/s"],a:1,e:"Haut débit : plus de 256 kbit/s (en général plus de 512 kbit/s). Ne le confonds pas avec le très haut débit du ch. 4 : > 50 Mbit/s descendant et > 5 Mbit/s montant.",s:"CM1 · diapo 5"},
+{id:"c1-16",c:1,l:2,q:"Un accès haut débit typique à 512 kbit/s est environ combien de fois plus rapide qu’un modem analogique à 56 kbit/s ?",o:["≈ 2 fois","≈ 9 fois","≈ 50 fois","≈ 512 fois"],a:1,e:"512 / 56 ≈ 9,1 : le cours parle d’un accès environ 9 fois plus rapide qu’une ligne téléphonique standard.",s:"CM1 · diapo 5"},
+{id:"c1-17",c:1,l:1,q:"L’accès numérique RNIS offrait typiquement un débit de :",o:["1 × ou 2 × 64 kbit/s","56 kbit/s","13,7 Mbit/s","256 kbit/s"],a:0,e:"Le haut débit se définit par rapport au modem analogique (≈ 56 kb/s) et au RNIS (1 × ou 2 × 64 kb/s).",s:"CM1 · diapo 5"},
+{id:"c1-18",c:1,l:2,q:"Dans quel cas une différence de débit se remarque-t-elle le plus ?",o:["L’affichage d’une page web simple","Le téléchargement de gros fichiers (vidéo, logiciels)","L’envoi d’un court e-mail texte","La résolution d’un nom DNS"],a:1,e:"Pour les petits transferts (pages d’un site), l’écart n’est que de quelques centièmes de seconde ; il devient visible sur les gros fichiers.",s:"CM1 · diapo 4"},
+{id:"c1-19",c:1,l:2,q:"Combien de temps faut-il, au minimum, pour télécharger un fichier de 100 Mo avec un débit de réception de 20 Mbit/s ?",o:["5 s","4 s","40 s","400 s"],a:2,e:"100 Mo = 800 Mbit ; 800 / 20 = 40 s (sans compter les pertes protocolaires).",s:"CM1 · diapo 4 (calcul)"},
+{id:"c1-20",c:1,l:1,q:"D’après le cours, les offres actuelles proposent typiquement :",o:["20 à 28 Méga en ADSL et 100 à 200 Méga en fibre (FTTH)","1 à 2 Méga en ADSL et 10 Méga en fibre","120 Méga en ADSL et 1 Méga en fibre","2,5 Giga en ADSL"],a:0,e:"La plupart des offres : 20 à 28 Méga pour l’ADSL, 100 à 200 Méga pour la fibre FTTH.",s:"CM1 · diapo 5"},
+{id:"c1-21",c:1,l:1,q:"Le réseau de fibre optique de la Mauritanie compte environ :",o:["600 km","6 000 km, le long des axes routiers","17 000 km de câble sous-marin","60 000 km"],a:1,e:"≈ 6 000 km de FO le long des grands axes (NKC–Aleg–Kiffa–Aïoun–Néma–Bassiknou, NKC–Rosso–Kaédi–Sélibabi–Kiffa, NKC–Akjoujt–Atar–Choum–Zouérate…), plus ≈ 900 km de boucles urbaines.",s:"CM1 · diapo 7"},
+{id:"c1-22",c:1,l:2,q:"Quelle particularité partagent les réseaux de fibre de l’OMVS et de la SOMELEC ?",o:["Ils sont posés le long de la voie ferrée","Ils utilisent les lignes haute tension (câbles de garde / câble aérien)","Ce sont des câbles sous-marins","Ils sont uniquement en cuivre"],a:1,e:"OMVS : câbles de garde à FO sur ses lignes HT (NKC–Rosso ≈ 208 km, Rosso–Podor–Kaédi–Matam ≈ 304 km). SOMELEC : câble FO aérien sur lignes HT, NKC–NDB ≈ 455 km.",s:"CM1 · diapos 12–13"},
+{id:"c1-23",c:1,l:2,q:"Le câble à fibre de la SNIM (Nouadhibou – Choum – Zouérate, ≈ 665 km) emprunte :",o:["La route nationale","Le trajet du chemin de fer","Les lignes haute tension de la SOMELEC","Le fleuve Sénégal"],a:1,e:"La SNIM possède 665 km de FO entre Nouadhibou, Choum et Zouérate, le long de la voie ferrée minière.",s:"CM1 · diapo 14"},
+{id:"c1-24",c:1,l:2,q:"Entre Nouakchott et Nouadhibou, Mauritel a posé un câble de :",o:["24 FO, enterré le long des 480 km de route","144 FO en boucle urbaine","2 FO louées à l’OMVS","12 FO sous-marin"],a:0,e:"Mauritel : câble 24 FO enterré sur 480 km de route NKC–NDB ; elle exploite aussi 2 FO du câble OMVS (≈ 450 km) et un câble NKC–Boutilimit–Aleg–Kiffa–Aïoun–Kobeni (> 1 500 km).",s:"CM1 · diapo 11"},
+{id:"c1-25",c:1,l:1,q:"Dans le projet WARCIP, la boucle de Nouakchott comporte :",o:["24 FO reliant les quartiers résidentiels","144 FO reliant notamment l’IMT, l’Université et la station SOGEM (OMVS)","12 FO vers Dakar","64 FO GPON"],a:1,e:"Boucle WARCIP de 144 FO à Nouakchott (IMT, Université, station SOGEM/OMVS).",s:"CM1 · diapo 10"},
+{id:"c1-26",c:1,l:1,q:"Le câble sous-marin ACE, qui dessert la Mauritanie, mesure environ :",o:["1 700 km","6 000 km","17 000 km","170 000 km"],a:2,e:"ACE : ≈ 17 000 km, de Penmarch (France) à Cape Town (Afrique du Sud), 21 points d’atterrissement dont Nouakchott (n° 4).",s:"CM1 · diapo 17"},
+{id:"c1-27",c:1,l:2,q:"Le câble sous-marin ELLALINK relie principalement :",o:["L’Europe (Portugal) au Brésil (Fortaleza)","Nouakchott à Dakar","L’Afrique de l’Est à l’Inde","Marseille à Alexandrie"],a:0,e:"ELLALINK relie l’Europe (Sines/Lisbonne) au Brésil (Fortaleza), au large de l’Afrique de l’Ouest (Madère, Canaries, Praia ; Nouadhibou en projet sur la carte).",s:"CM1 · diapo 18"},
+{id:"c1-28",c:1,l:1,q:"Selon le cours, quels critères guident le choix d’un support de transmission ?",o:["La vitesse, la distance et le coût","La couleur et le poids du câble","Le système d’exploitation du client","Le nombre de VLAN"],a:0,e:"Besoins : vitesse, distance, coût ; contraintes : climat, pluie, obstacles, interférences, bruit. Choix possibles : cuivre, coaxial, FH, satellite, FO.",s:"CM1 · diapo 20"},
+{id:"c1-29",c:1,l:1,q:"Historiquement, le premier support utilisé par les réseaux locaux est :",o:["La fibre monomode","Le câble coaxial","Le Wi-Fi","Le faisceau hertzien"],a:1,e:"Le coaxial est le premier support des LAN : plus de bande passante et de protection EM que la paire torsadée, mais moins économique et de moins en moins utilisé.",s:"CM1 · diapo 21"},
+{id:"c1-30",c:1,l:2,q:"Quel câble coaxial du tableau est utilisé pour la TV par câble ?",o:["RG-8/U (50 Ω)","RG-58/U (50 Ω)","RG-59/U (75 Ω)","RG-45 (100 Ω)"],a:2,e:"RG-8/U : 50 Ω, Ethernet épais ; RG-58/U : 50 Ω, Ethernet fin ; RG-59/U : 75 Ω, TV par câble.",s:"CM1 · diapo 21"},
+{id:"c1-31",c:1,l:1,q:"Le débit maximal d’un câble coaxial indiqué dans le cours est d’environ :",o:["10 Mbit/s sur 1 km","1 Gbit/s sur 100 km","56 kbit/s sur 1 km","50 Tbit/s sur 5 000 km"],a:0,e:"Coaxial : ≈ 10 Mbit/s sur le km (davantage sur de plus courtes distances).",s:"CM1 · diapo 21"},
+{id:"c1-32",c:1,l:1,q:"Pourquoi les deux conducteurs d’une paire torsadée sont-ils enroulés en hélice ?",o:["Pour augmenter la vitesse de propagation","Pour limiter la sensibilité aux interférences et la diaphonie","Pour réduire le poids du câble","Pour permettre le multiplexage en longueur d’onde"],a:1,e:"La torsade limite la sensibilité aux interférences et la diaphonie dans les câbles multipaires.",s:"CM1 · diapo 22"},
+{id:"c1-33",c:1,l:2,q:"Une paire torsadée protégée par une feuille d’aluminium (écrantée) est désignée :",o:["UTP","STP à tresse","FTP","SFTP"],a:2,e:"UTP : non blindé (le plus utilisé) ; STP : tresse métallique ; FTP : feuille d’aluminium ; SFTP : les deux protections.",s:"CM1 · diapo 23"},
+{id:"c1-34",c:1,l:1,q:"Quel type de paire torsadée est le plus utilisé actuellement ?",o:["UTP (non blindé)","STP","FTP","SFTP"],a:0,e:"L’UTP (Unshielded Twisted Pair) est le type le plus utilisé.",s:"CM1 · diapo 23"},
+{id:"c1-35",c:1,l:2,q:"L’affaiblissement d’une paire torsadée :",o:["Diminue quand la fréquence augmente","Augmente avec la fréquence du signal et la longueur du câble","Est indépendant de la longueur","Se mesure en dBm"],a:1,e:"L’atténuation (dB/km) exprime le rapport énergie émise / énergie reçue ; plus elle est petite, meilleur est le lien ; elle augmente avec la fréquence et la longueur.",s:"CM1 · diapo 24"},
+{id:"c1-36",c:1,l:2,q:"La diaphonie NEXT (Near End Cross Talk) :",o:["Traduit la perturbation d’une paire par les paires voisines, et augmente au passage des connecteurs RJ45","Mesure la puissance d’émission du laser","Ne dépend ni de la fréquence ni de la longueur","Concerne uniquement la fibre monomode"],a:0,e:"NEXT : aptitude du câble à ne pas être perturbé par les paires voisines ; elle augmente avec la longueur, la fréquence et aux connecteurs RJ45 (contacts très proches).",s:"CM1 · diapo 24"},
+{id:"c1-37",c:1,l:1,q:"Dans une fibre optique, la gaine optique a un indice de réfraction :",o:["Supérieur à celui du cœur","Inférieur à celui du cœur, ce qui confine la lumière dans le cœur","Égal à zéro","Identique à celui de l’air"],a:1,e:"La gaine optique, d’indice inférieur à celui du cœur (silice), confine les ondes optiques dans le cœur.",s:"CM1 · diapo 25"},
+{id:"c1-38",c:1,l:1,q:"Les dimensions cœur/gaine d’une fibre monomode sont d’environ :",o:["8/125 µm","62,5/125 µm","50/125 µm","125/250 µm"],a:0,e:"Monomode : ≈ 8/125 µm. Multimode : 62,5/125 ou 50/125 µm. La différence visible vient de l’épaisseur du cœur.",s:"CM1 · diapo 26"},
+{id:"c1-39",c:1,l:2,q:"Quelle source de lumière peut être utilisée avec une fibre monomode ?",o:["Uniquement la LED","Uniquement le laser (ILD)","Indifféremment LED ou laser","Aucune : la monomode est passive"],a:1,e:"La monomode n’utilise que le laser ; la multimode peut utiliser LED ou laser. Puissances du cours : LED 0,1 mW, laser 0,5 mW.",s:"CM1 · diapo 26"},
+{id:"c1-40",c:1,l:2,q:"Pourquoi une liaison optique nécessite-t-elle en général 2 fibres ?",o:["Parce que la propagation dans une fibre est unidirectionnelle (émetteur → récepteur)","Pour doubler la puissance","Parce qu’une fibre ne transporte que la voix","Pour la mise à la terre"],a:0,e:"La propagation dans une fibre est unidirectionnelle : il faut une fibre par sens.",s:"CM1 · diapo 27"},
+{id:"c1-41",c:1,l:2,q:"Quelle fibre présente une grande dispersion, une bande passante de 20 à 300 MHz·km et est peu utilisée ?",o:["Multimode à saut d’indice","Multimode à gradient d’indice","Monomode","Fibre monomode à 1550 nm"],a:0,e:"Saut d’indice : cœur large → grande dispersion, BP 20–300 MHz·km, peu utilisée.",s:"CM1 · diapo 27"},
+{id:"c1-42",c:1,l:2,q:"Dans une fibre multimode à gradient d’indice :",o:["L’indice est constant et le rayon va tout droit","L’indice décroît du centre vers la périphérie : le rayon suit une trajectoire sinusoïdale","Le cœur mesure 8 µm","La bande passante dépasse 10 GHz"],a:1,e:"Gradient d’indice : trajectoire sinusoïdale, BP 600–3000 MHz·km, diamètres 62,5 et 50 µm ; c’est la fibre la plus employée en réseau local.",s:"CM1 · diapo 28"},
+{id:"c1-43",c:1,l:1,q:"Quelle fibre est surtout utilisée dans les WAN, avec une bande passante > 10 GHz et une propagation quasi directe sur ~50 km ?",o:["Multimode à saut d’indice","Multimode à gradient d’indice","Monomode","Paire torsadée"],a:2,e:"Monomode : cœur ≈ longueur d’onde, propagation quasi directe (~50 km), BP > 10 GHz ; support onéreux, rayon de courbure élevé, surtout en WAN.",s:"CM1 · diapo 29"},
+{id:"c1-44",c:1,l:2,q:"D’après le tableau des sources, quelle affirmation sur la DEL (LED) est correcte ?",o:["Elle a une durée de vie courte (10 000 h)","Elle est très sensible à la température","Elle a une longue durée de vie (100 000 h) et un coût faible, pour de courtes distances","Elle fonctionne à 1550 nm en monomode"],a:2,e:"DEL : multimode, 800–900 et 1250–1350 nm, BP < 200 MHz, courte distance, sensibilité moyenne à la température, 100 000 h, coût faible. Laser : 1300/1550 nm, BP > 1 GHz, longue distance, très sensible à la température, 10 000 h, coût élevé.",s:"CM1 · diapo 30"},
+{id:"c1-45",c:1,l:2,q:"Quelles fenêtres de longueur d’onde sont associées à l’émetteur laser dans le tableau des sources ?",o:["800 à 900 nm","1250 à 1350 nm uniquement","1300 nm et 1550 nm","400 à 700 nm (visible)"],a:2,e:"Laser : 1300 et 1550 nm (infrarouge, non visible). DEL : 800–900 nm et 1250–1350 nm.",s:"CM1 · diapo 30"},
+{id:"c1-46",c:1,l:1,q:"Quel média l’ISO et l’EIA/TIA conseillent-ils pour les backbones des systèmes de câblage ?",o:["Le coaxial RG-58","La paire UTP","La fibre optique","Le faisceau hertzien"],a:2,e:"La FO est le média conseillé pour les backbones (rocades dans les bâtiments, liaisons inter-bâtiments, raccordement des postes) grâce à son immunité EM.",s:"CM1 · diapo 25"},
+{id:"c1-47",c:1,l:1,q:"En fibre monomode standard (SMF), la fenêtre 1550 nm est appréciée surtout parce que :",o:["L’atténuation y est la plus faible","On ne peut pas y faire de multiplexage","La propagation y devient multimode","La fibre y est insensible aux courbures"],a:0,e:"La fenêtre 1550 nm offre l’atténuation la plus faible (≈ 0,2 à 0,25 dB/km), d’où son usage pour les longues distances.",s:"TD · Q12"},
+{id:"c1-48",c:1,l:2,q:"Quelle unité caractérise la dispersion chromatique d’une fibre ?",o:["dB/km","dBm/km","ps/(nm·km)","MHz·km"],a:2,e:"La dispersion chromatique s’exprime en ps/(nm·km) : l’étalement en ps, par nm de largeur spectrale et par km.",s:"TD · Q13"},
+{id:"c1-49",c:1,l:2,q:"Le produit bande passante × longueur, qui caractérise la fibre multimode, s’exprime en :",o:["dB·km","MHz·km (ou GHz·km)","ps·nm","Gbit"],a:1,e:"Le produit BP × longueur s’exprime en MHz·km (le cours écrit « MHz/km ») : saut d’indice 20–300, gradient d’indice 600–3000.",s:"TD · Q14 / CM1 · diapos 27–28"},
+{id:"c1-50",c:1,l:1,q:"L’atténuation linéique d’une fibre s’exprime en :",o:["dB/km","dBm","ps/(nm·km)","Hz"],a:0,e:"Atténuation linéique α en dB/km. Le dBm est réservé à une puissance absolue (référence 1 mW).",s:"TD · Q15"},
+{id:"c1-51",c:1,l:2,q:"Une puissance optique de −30 dBm correspond à :",o:["1 mW","30 mW","0,03 mW","1 µW"],a:3,e:"P(dBm) = 10·log(P / 1 mW). −30 dBm → 10⁻³ mW = 1 µW. Repères : 0 dBm = 1 mW, +10 dBm = 10 mW.",s:"TD · Q17 (dBm)"},
+{id:"c1-52",c:1,l:1,q:"Par rapport au cuivre, la fibre optique offre notamment :",o:["Une plus forte sensibilité aux perturbations électromagnétiques","Une bande passante plus élevée et une meilleure immunité CEM","Une portée plus faible","L’impossibilité de transporter de l’IP"],a:1,e:"La lumière guidée dans le verre n’est pas perturbée par les champs électromagnétiques, et la bande passante est bien plus élevée.",s:"TD · Q19"},
+{id:"c1-53",c:1,l:2,q:"Transporter plusieurs signaux sur une même fibre, chacun sur une longueur d’onde différente, s’appelle :",o:["TDMA","CDMA","WDM","VLAN"],a:2,e:"WDM = Wavelength Division Multiplexing (multiplexage en longueur d’onde), l’équivalent optique du multiplexage en fréquence.",s:"TD · Q20"},
+
+// ===== Chapitre 2 — Supports immatériels =====
+{id:"c2-01",c:2,l:1,q:"Sur la diapo d’introduction des supports immatériels, les faisceaux hertziens utilisent une bande située entre :",o:["2 et 40 GHz","36 et 500 MHz","1310 et 1550 nm","4 et 6 kHz"],a:0,e:"Diapo 1 : 2 à 40 GHz. Attention, le cours donne aussi 1–86 GHz (définition, diapo 6) et 2–30 GHz (distance et débit, diapo 12).",s:"CM2 · diapo 1"},
+{id:"c2-02",c:2,l:1,q:"Quelle bande de fréquences est la plus utilisée par les faisceaux hertziens ?",o:["2 à 4 GHz","4 à 6 GHz","30 à 40 GHz","36 MHz"],a:1,e:"La bande 4 à 6 GHz est la plus utilisée.",s:"CM2 · diapo 1"},
+{id:"c2-03",c:2,l:2,q:"Bien que directif, le faisceau hertzien « reste de la diffusion ». Quelle conséquence le cours en tire-t-il ?",o:["Il ne peut transporter que la voix","Il n’a pas besoin de visibilité directe","Il pose un problème de sécurité : le signal peut être capté","Il est insensible à la distance"],a:2,e:"Le signal se propage dans l’air : même directif, il peut être intercepté, d’où la remarque « (sécurité) ».",s:"CM2 · diapo 1"},
+{id:"c2-04",c:2,l:2,q:"Lequel de ces supports n’est PAS un support immatériel ?",o:["L’infrarouge","Le laser","Le faisceau hertzien","La fibre optique"],a:3,e:"La fibre transporte bien de la lumière, mais guidée dans un câble : c’est un support matériel. Infrarouge, laser et hertzien se propagent dans l’air.",s:"CM2 · diapo 1"},
+{id:"c2-05",c:2,l:1,q:"La bande passante d’un satellite (≈ 500 MHz) est partagée entre plusieurs répéteurs de :",o:["500 MHz","36 MHz","4 GHz","2 MHz"],a:1,e:"Cours : bande passante de 500 MHz partagée entre plusieurs répéteurs utilisant chacun une bande de 36 MHz.",s:"CM2 · diapo 1"},
+{id:"c2-06",c:2,l:2,q:"Un satellite dispose de 500 MHz répartis en répéteurs de 36 MHz. En ignorant les bandes de garde, combien de répéteurs complets au maximum ?",o:["12","14","13","36"],a:2,e:"500 / 36 ≈ 13,9 → on ne peut placer que 13 répéteurs complets.",s:"CM2 · diapo 1 (calcul)"},
+{id:"c2-07",c:2,l:1,q:"Pourquoi s’est-on orienté vers les satellites relais dès les années 1960 ?",o:["Les stations relais hertziennes rendent difficiles les liaisons à grande distance, notamment transocéaniques","Les satellites coûtent moins cher que la fibre","La fibre optique n’existait pas encore en monomode","Les satellites offrent un temps de réponse plus faible que le cuivre"],a:0,e:"La nécessité de stations relais rend difficiles les liaisons hertziennes à grande distance (transocéaniques), d’où l’usage de satellites relais.",s:"CM2 · diapo 2"},
+{id:"c2-08",c:2,l:1,q:"Les satellites géostationnaires sont placés sur une orbite d’environ :",o:["800 km","3 600 km","36 000 km","360 000 km"],a:2,e:"Orbite d’environ 36 000 km : le satellite paraît fixe pour un observateur terrestre.",s:"CM2 · diapos 2 et 5"},
+{id:"c2-09",c:2,l:2,q:"Quel avantage apporte l’orbite géostationnaire pour une liaison permanente ?",o:["Le satellite tourne plus vite que la Terre, ce qui réduit la latence","Le satellite paraît fixe vis-à-vis d’un observateur terrestre, l’antenne n’a pas à le suivre","Le satellite n’a plus besoin de panneaux solaires","Le satellite peut se passer de voie descendante"],a:1,e:"Un satellite géostationnaire est fixe par rapport à la Terre : on peut établir des liaisons permanentes avec une antenne pointée une fois pour toutes.",s:"CM2 · diapo 2"},
+{id:"c2-10",c:2,l:1,q:"Dans une liaison VSAT, la « voie montante » désigne :",o:["Le satellite vers la station terrestre","La station terrestre vers le satellite","Deux stations terrestres entre elles","Le lien entre deux satellites"],a:1,e:"Une station terrestre émet vers le satellite (voie montante) ; le satellite réémet vers la Terre (voie descendante).",s:"CM2 · diapo 3"},
+{id:"c2-11",c:2,l:1,q:"Dans le principe VSAT, le satellite joue le rôle :",o:["D’un routeur IP qui choisit les chemins","D’un simple répéteur qui régénère les signaux reçus et les réémet","D’un OLT qui gère des ONT","D’un commutateur couche 2"],a:1,e:"Le satellite n’est qu’un simple répéteur : il régénère les signaux reçus et les réémet en direction de la Terre.",s:"CM2 · diapo 3"},
+{id:"c2-12",c:2,l:2,q:"Pour utiliser un satellite comme point nodal, plusieurs voies montantes doivent cohabiter. Quelle technique divise la bande du satellite en sous-bandes réservées chacune à une voie ?",o:["TDMA","CDMA","WDM","FDMA"],a:3,e:"FDMA (accès multiple à répartition de fréquences) : chaque voie a sa propre sous-bande de fréquences.",s:"CM2 · diapo 3"},
+{id:"c2-13",c:2,l:2,q:"Quelle technique d’accès multiple impose une synchronisation entre les stations ?",o:["FDMA","TDMA","CDMA","Aucune des trois"],a:1,e:"En TDMA, la porteuse est commune mais chaque canal n’en dispose que pendant un intervalle de temps : les stations doivent être synchronisées.",s:"CM2 · diapo 3"},
+{id:"c2-14",c:2,l:2,q:"Les stations émettent simultanément ; chaque voie reçoit un code et les informations sont extraites du flux par décodage. Il s’agit de :",o:["FDMA","TDMA","CDMA","WDM"],a:2,e:"CDMA (accès multiple à répartition par code) : un code par voie, émission simultanée, séparation par décodage.",s:"CM2 · diapo 3"},
+{id:"c2-15",c:2,l:1,q:"Sur le schéma de la liaison satellite, les paraboles des stations au sol appartiennent :",o:["Au segment spatial","Au segment terrestre","À la voie descendante uniquement","Au répéteur"],a:1,e:"Le schéma sépare le segment spatial (satellite) et le segment terrestre (stations au sol).",s:"CM2 · schéma satellite"},
+{id:"c2-16",c:2,l:2,q:"Dans sa définition détaillée, un faisceau hertzien relie deux sites fixes en utilisant des fréquences porteuses de :",o:["1 GHz à 86 GHz (micro-ondes), focalisées par des antennes directives","36 MHz à 500 MHz","1310 à 1550 nm","3 kHz à 300 kHz"],a:0,e:"FH : transmission numérique, mono- ou bidirectionnelle, généralement permanente, entre deux sites fixes ; porteuses de 1 à 86 GHz (micro-ondes).",s:"CM2 · diapo 6"},
+{id:"c2-17",c:2,l:1,q:"Lequel de ces facteurs n’est PAS cité parmi les sensibilités d’un faisceau hertzien ?",o:["Les obstacles et masquages (relief, végétation, bâtiments)","Les conditions de réfractivité de l’atmosphère et le climat","Les perturbations électromagnétiques et interférences","La longueur de la boucle locale cuivre"],a:3,e:"Les FH sont sensibles aux obstacles, à la réfractivité/climat et aux perturbations EM. La boucle locale cuivre concerne l’ADSL.",s:"CM2 · diapo 6"},
+{id:"c2-18",c:2,l:1,q:"Quel est l’intérêt principal des liaisons hertziennes ?",o:["Elles ne nécessitent pas de support physique entre émetteur et récepteur","Elles sont totalement confidentielles","Elles n’ont besoin d’aucune gestion de fréquences","Elles ne subissent aucune atténuation"],a:0,e:"Pas de support physique : idéal pour les mobiles (piétons, voitures, bateaux, avions…) et pour la diffusion (un émetteur, plusieurs récepteurs).",s:"CM2 · diapo 7"},
+{id:"c2-19",c:2,l:2,q:"Comment le cours propose-t-il de corriger le problème de confidentialité des liaisons hertziennes ?",o:["En augmentant la puissance d’émission","Par le cryptage de l’information entre émetteur et récepteur","En passant en FDMA","En utilisant une parabole plus grande"],a:1,e:"Tout « espion » peut intercepter en espace libre : on chiffre (crypte) l’information.",s:"CM2 · diapo 7"},
+{id:"c2-20",c:2,l:2,q:"Pour que plusieurs systèmes radio communiquent en même temps sans se gêner, les liaisons hertziennes imposent :",o:["Une gestion stricte des fréquences : chaque système dispose d’une bande allouée","L’usage obligatoire de la fibre","Une seule fréquence commune à tous","La suppression des antennes directives"],a:0,e:"L’absence de support physique impose une gestion stricte des fréquences.",s:"CM2 · diapo 7"},
+{id:"c2-21",c:2,l:2,q:"Pourquoi place-t-on l’antenne d’un faisceau hertzien au foyer d’une parabole ?",o:["Pour disperser l’énergie dans toutes les directions","Pour obtenir un faisceau d’ondes parallèles très concentré, ce qui permet de diminuer la puissance d’émission","Pour capter la lumière visible","Pour éviter d’avoir une antenne en réception"],a:1,e:"La parabole réfléchit les ondes en faisceau parallèle concentré (moins de dispersion). En réception, les rayons parallèles à l’axe sont renvoyés au foyer : on recueille le maximum d’énergie.",s:"CM2 · diapo 9"},
+{id:"c2-22",c:2,l:2,q:"D’après le tableau des bandes, quelles fréquences servent aux longues distances (25 à 50 km) ?",o:["7 et 8 GHz","11, 13 et 15 GHz","18 à 38 GHz","500 MHz"],a:0,e:"7–8 GHz : longues distances (25–50 km). 11–15 GHz : portées plus longues mais limitées par les précipitations. 18–38 GHz : liaisons courtes, cellulaire urbain dense (0–10 km).",s:"CM2 · diapo 11"},
+{id:"c2-23",c:2,l:2,q:"Les bandes 18 à 38 GHz sont plutôt réservées :",o:["Aux liaisons transocéaniques","Aux liaisons courtes des déploiements cellulaires denses en zone urbaine ou périurbaine (0 à 10 km)","Aux liaisons de 25 à 50 km","Aux satellites géostationnaires"],a:1,e:"Plus la fréquence est haute, plus la portée est courte : 18–38 GHz pour 0–10 km.",s:"CM2 · diapo 11"},
+{id:"c2-24",c:2,l:1,q:"Quelle distance peut franchir un faisceau hertzien sans relais ?",o:["Environ 1 km","Jusqu’à environ 100 km","Jusqu’à 36 000 km","Illimitée"],a:1,e:"Jusqu’à ≈ 100 km ; au-delà il faut des relais. Bandes 2–30 GHz, débits de 155 Mbit/s.",s:"CM2 · diapo 12"},
+{id:"c2-25",c:2,l:2,q:"Un relais passif de faisceau hertzien est :",o:["Un équipement qui remet en forme, amplifie et retransmet le signal","Un simple réflecteur qui guide l’onde, utilisé en relief important (suivre une vallée)","Un satellite géostationnaire","Un répéteur de 36 MHz"],a:1,e:"Relais passif = réflecteur (zones de relief). Relais actif = infrastructure plus complexe : signal remis en forme, amplifié puis retransmis.",s:"CM2 · diapo 12"},
+{id:"c2-26",c:2,l:1,q:"Pour qu’une liaison hertzienne soit considérée en « espace libre », il faut que :",o:["La zone de Fresnel soit complètement dégagée","Le satellite soit géostationnaire","La fréquence dépasse 86 GHz","Le câble soit blindé"],a:0,e:"L’énergie est transmise dans un volume ellipsoïdal (ellipsoïde de Fresnel) qui doit être dégagé de tout obstacle.",s:"CM2 · diapo 13"},
+{id:"c2-27",c:2,l:2,q:"Le rayon R = 17,3·√(d(D−d)/(D·f)) de l’ellipsoïde de Fresnel est maximal :",o:["Au niveau de l’antenne d’émission (d = 0)","Au milieu du trajet (d = D/2)","Au niveau de l’antenne de réception (d = D)","Il est constant sur tout le trajet"],a:1,e:"d(D−d) est maximal pour d = D/2 : c’est au milieu de la liaison que le dégagement nécessaire est le plus grand. R est nul aux antennes.",s:"CM2 · diapo 14"},
+{id:"c2-28",c:2,l:2,q:"Liaison hertzienne de D = 30 km à f = 10 GHz. Rayon de Fresnel au milieu (d = 15 km), avec R = 17,3·√(d(D−d)/(D·f)) :",o:["≈ 1,5 m","≈ 8,7 m","≈ 15 m","≈ 26 m"],a:2,e:"R = 17,3 × √(15 × 15 / (30 × 10)) = 17,3 × √0,75 ≈ 17,3 × 0,866 ≈ 15 m (D et d en km, f en GHz, R en m).",s:"CM2 · diapo 14 (calcul)"},
+{id:"c2-29",c:2,l:2,q:"En orbite équatoriale avec un cône de rayonnement de 120°, combien de satellites GEO suffisent pour couvrir la Terre (sauf les pôles) ?",o:["1","3","24","66"],a:1,e:"3 satellites géostationnaires suffisent (sauf les pôles). Les GEO servent à la diffusion (radio, TV), aux liaisons point-à-point et au haut débit (500 MHz).",s:"CM2 · diapo 4"},
+{id:"c2-30",c:2,l:2,q:"Pourquoi a-t-on défini les orbites MEO et LEO en plus de l’orbite GEO ?",o:["À cause du temps de propagation des satellites géostationnaires","Parce que les GEO ne couvrent pas l’équateur","Parce que les GEO ne peuvent pas faire de diffusion TV","Parce que les GEO sont trop proches de la Terre"],a:0,e:"Le temps de propagation des GEO (≈ 240 ms Terre–satellite) a conduit à des orbites plus basses : MEO (110–150 ms) et LEO (≈ 50 ms).",s:"CM2 · diapo 5"},
+{id:"c2-31",c:2,l:1,q:"Quelle est l’altitude d’un satellite LEO (orbite basse) ?",o:["36 000 km","2 000 à 12 000 km","800 à 2 000 km","100 à 200 km"],a:2,e:"GEO : 36 000 km ; MEO : 2 000–12 000 km ; LEO : 800–2 000 km.",s:"CM2 · diapo 5"},
+{id:"c2-32",c:2,l:2,q:"D’après le tableau, le temps de transmission Terre–satellite d’un GEO est d’environ :",o:["50 ms","110 à 150 ms","240 ms","2 s"],a:2,e:"GEO ≈ 240 ms, MEO 110–150 ms, LEO ≈ 50 ms. D’où le ping élevé de l’internet par satellite (ch. 3).",s:"CM2 · diapo 5"},
+{id:"c2-33",c:2,l:2,q:"Pourquoi les systèmes MEO et LEO nécessitent-ils une constellation de satellites ?",o:["Parce que leurs orbites sont défilantes : un seul satellite n’assure ni la permanence spatiale ni la permanence temporelle","Parce que leur débit est nul","Parce qu’ils sont en orbite équatoriale fixe","Parce qu’ils n’ont pas de panneaux solaires"],a:0,e:"MEO/LEO = orbites défilantes : un satellite ne reste pas au-dessus d’un point ; il en faut plusieurs pour communiquer en tout point et à tout moment.",s:"CM2 · diapo 5"},
+{id:"c2-34",c:2,l:1,q:"D’après la courbe « Atténuation pour les différents supports », quelle est l’atténuation typique de la fibre optique ?",o:["60 dB/km","2 dB/km","0,5 dB/km","100 dB/km"],a:2,e:"Câble coaxial ≈ 60 dB/km, guide circulaire ≈ 2 dB/km, fibre optique ≈ 0,5 dB/km ; l’espace libre suit une courbe à part, qui croît lentement avec la distance.",s:"CM2 · diapo 15"},
+{id:"c2-35",c:2,l:1,q:"Quel système n’utilise PAS de liaison hertzienne parmi ces exemples ?",o:["La radiodiffusion AM/FM","Le Wi-Fi","Le talkie-walkie","L’ADSL"],a:3,e:"Exemples hertziens du cours : radiodiffusion, télédiffusion, talkie-walkie, VHF avions/bateaux, FH, téléphonie sans fil et mobile, Wi-Fi. L’ADSL passe par la paire de cuivre.",s:"CM2 · diapo 8"},
+
+// ===== Chapitre 3 — Technologies d’accès fixe haut débit =====
+{id:"c3-01",c:3,l:1,q:"Selon le cours, quelle technique est à ce jour la seule à garantir un véritable haut débit ?",o:["L’ADSL2+","Le VDSL2","Le FTTH","Le satellite bidirectionnel"],a:2,e:"La distance affaiblit le signal sur les autres technologies ; la fibre jusqu’à l’abonné (FTTH) est la seule à garantir un vrai haut débit.",s:"CM3 · diapo 2"},
+{id:"c3-02",c:3,l:1,q:"L’ADSL divise la bande passante de la ligne téléphonique en :",o:["2 parties : voix et données","3 parties : voix, envoi (upload) et réception (download)","4 parties : voix, upload, download, TV","Une seule bande partagée dans le temps"],a:1,e:"Trois parties : la voix, l’envoi des données (upload) et la réception (download), indépendamment du service téléphonique.",s:"CM3 · diapo 3"},
+{id:"c3-03",c:3,l:1,q:"Une ligne présente un affaiblissement supérieur à 70 dB. Conséquence :",o:["L’abonné n’a pas accès à l’internet haut débit","L’abonné a internet mais pas la TV","L’abonné a internet et la TV","L’abonné passe automatiquement en VDSL2"],a:0,e:"Au-delà de 70 dB : pas d’internet haut débit. C’est aussi la limite d’éligibilité ADSL retenue par les opérateurs.",s:"CM3 · diapos 3 et 5"},
+{id:"c3-04",c:3,l:2,q:"Une ligne présente un affaiblissement de 55 dB. D’après les seuils du cours :",o:["Internet haut débit et TV par internet sont possibles","Ni internet haut débit, ni TV","Internet haut débit possible, mais pas la TV par internet","TV par internet possible, mais pas internet"],a:2,e:"Seuils : > 40 dB → pas de TV par internet ; > 70 dB → pas d’internet haut débit. 55 dB est entre les deux.",s:"CM3 · diapo 3"},
+{id:"c3-05",c:3,l:1,q:"D’après le cours, le débit maximal du réseau ADSL va jusqu’à :",o:["13,7 Mb/s","120 Mb/s","200 Mb/s","2,488 Gb/s"],a:0,e:"Le réseau ADSL offre un débit maximal allant jusqu’à 13,7 Mb/s (120 Mb/s = VDSL2, 200 Mb/s = fibre au ch. 3, 2,488 Gb/s = GPON).",s:"CM3 · diapo 3"},
+{id:"c3-06",c:3,l:1,q:"La principale limite physique d’une ligne ADSL est liée à :",o:["Le nombre d’utilisateurs mobiles","La longueur de la boucle locale cuivre (distance au central)","La version du protocole HTTP","Le système d’exploitation du client"],a:1,e:"Plus le logement est loin du central, plus le signal arrive atténué et plus le débit baisse.",s:"CM3 · diapos 5 et 6 / TD Q6"},
+{id:"c3-07",c:3,l:2,q:"D’après la courbe débit/distance du cours, que devient le débit d’un abonné ADSL2+ situé à environ 3 km du répartiteur ?",o:["Il reste proche du maximum (≈ 24 Mb/s)","Il a fortement chuté et rejoint presque celui de l’ADSL simple","Il bascule automatiquement en VDSL2","Le débit montant devient supérieur au descendant"],a:1,e:"Le gain de l’ADSL2+ (≈ 24 Mb/s près du central) disparaît avec la distance : vers 2,5–3 km les deux courbes se rejoignent à quelques Mb/s.",s:"CM3 · diapo 6 (courbe)"},
+{id:"c3-08",c:3,l:1,q:"Le VDSL2 propose un débit descendant théorique allant jusqu’à :",o:["13,7 Mb/s","24 Mb/s","120 Mb/s","1 Gb/s"],a:2,e:"VDSL2 : jusqu’à 120 Mb/s en descendant et 60 Mb/s en montant, sur une ligne de cuivre classique.",s:"CM3 · diapos 7 et 8"},
+{id:"c3-09",c:3,l:1,q:"Le débit montant maximal du VDSL2 est de :",o:["1 Mb/s","5 Mb/s","60 Mb/s","120 Mb/s"],a:2,e:"VDSL2 : 120 Mb/s descendant, 60 Mb/s montant.",s:"CM3 · diapo 8"},
+{id:"c3-10",c:3,l:2,q:"Au-delà d’environ 1,6 km du central, un abonné VDSL2 obtient :",o:["Toujours 120 Mb/s","Le même débit qu’avec l’ADSL2+","Un débit supérieur à la fibre","Aucune connexion"],a:1,e:"Le VDSL2 est très rapide près du central, mais au-delà de 1,6 km on retrouve le même débit qu’avec l’ADSL2+.",s:"CM3 · diapo 7"},
+{id:"c3-11",c:3,l:1,q:"Le VDSL2 n’est vraiment avantageux que pour les logements situés au maximum à :",o:["500 m du central","1 500 m du central","5,4 km du central","10 km du central"],a:1,e:"Inconvénient du VDSL2 : il n’est avantageux que jusqu’à 1 500 m d’un central téléphonique.",s:"CM3 · diapo 8"},
+{id:"c3-12",c:3,l:2,q:"Pourquoi un opérateur peut-il préférer le VDSL2 à la fibre dans certaines zones ?",o:["Son débit est supérieur à la fibre","Son déploiement coûte environ 10 fois moins cher, car il réutilise le cuivre existant","Il n’est pas sensible à la distance","Il est réservé aux grandes entreprises"],a:1,e:"Le coût de déploiement du VDSL2 est près de 10 fois plus faible que celui de la fibre (il réutilise la paire téléphonique).",s:"CM3 · diapo 8"},
+{id:"c3-13",c:3,l:1,q:"Quel support physique exploitent toutes les technologies xDSL ?",o:["La fibre monomode","Le câble coaxial DOCSIS","La paire de cuivre torsadée du réseau téléphonique","Une liaison hertzienne"],a:2,e:"xDSL = Digital Subscriber Line : toutes utilisent la paire cuivre téléphonique (boucle locale).",s:"CM3 · diapo 14 / TD Q2"},
+{id:"c3-14",c:3,l:1,q:"Dans l’installation ADSL du cours, quel élément, placé sur la prise, sépare le signal téléphonique du signal de données ?",o:["Le décodeur TV","Le filtre ADSL","La carte d’accès","Le cordon Péritel"],a:1,e:"Le filtre (branché sur la prise RJ11) sépare la voix (téléphone) des données (modem).",s:"CM3 · diapo 4 (schéma)"},
+{id:"c3-15",c:3,l:1,q:"Pourquoi la fibre optique est-elle insensible aux interférences électromagnétiques ?",o:["Elle est blindée par une gaine métallique","Elle transporte de la lumière dans un fil de verre ou de plastique, pas de courant électrique","Elle fonctionne uniquement à basse fréquence","Elle est toujours enterrée"],a:1,e:"La fibre conduit la lumière dans du verre ou du plastique : elle est naturellement insensible aux perturbations électriques extérieures.",s:"CM3 · diapo 9"},
+{id:"c3-16",c:3,l:2,q:"Selon le chapitre 3, la fibre garantit un débit stable jusqu’à quelle distance du central ?",o:["1,5 km","5,4 km","10 km","100 km"],a:2,e:"Ch. 3 : débit stable jusqu’à 10 km du central. (Le tableau GPON/P2P du ch. 4 indique une portée typique de 20 km : ne confonds pas les deux.)",s:"CM3 · diapos 10 et 11"},
+{id:"c3-17",c:3,l:2,q:"Selon le chapitre 3, la fibre permet en réception un débit jusqu’à environ :",o:["13,7 Mbit/s, comme l’ADSL","60 Mbit/s","200 Mbit/s, soit environ 4 fois l’ADSL","50 Tbit/s"],a:2,e:"Ch. 3 : jusqu’à 200 Mbit/s en réception, environ 4 fois plus rapide que l’ADSL, avec des partages de fichiers jusqu’à 100 fois plus rapides.",s:"CM3 · diapo 10"},
+{id:"c3-18",c:3,l:1,q:"Quel est le principal inconvénient de la fibre optique cité dans le cours ?",o:["Une connexion instable","Une faible sécurité","Un coût de déploiement important, rentable surtout en zone dense","Une sensibilité à la distance"],a:2,e:"Le déploiement coûte cher : il n’est rentable que dans les zones à forte densité de population.",s:"CM3 · diapo 11"},
+{id:"c3-19",c:3,l:1,q:"Quel type de connexion internet par satellite est le plus répandu ?",o:["La parabole unidirectionnelle avec remontée terrestre","La parabole bidirectionnelle","Le satellite couplé au VDSL2","Le satellite via fibre FTTB"],a:1,e:"Le satellite bidirectionnel est plus répandu ; il ne nécessite pas de raccordement à une ligne téléphonique.",s:"CM3 · diapo 12"},
+{id:"c3-20",c:3,l:2,q:"Lequel de ces inconvénients concerne le satellite unidirectionnel mais PAS le bidirectionnel ?",o:["Un ping élevé","Le raccordement obligatoire à une ligne téléphonique","Une installation onéreuse","Un volume de données limité selon l’offre"],a:1,e:"Unidirectionnel : la remontée passe par la ligne téléphonique (raccordement + abonnement FAI obligatoires). Le ping élevé est commun aux deux ; installation onéreuse et volume limité concernent le bidirectionnel.",s:"CM3 · diapo 13"},
+{id:"c3-21",c:3,l:2,q:"Quel inconvénient est commun aux deux types d’internet par satellite ?",o:["Une installation onéreuse","Une connexion non permanente","Un ping (temps de réponse) élevé","L’obligation d’un abonnement FAI séparé"],a:2,e:"Les deux colonnes du tableau citent un ping élevé (le signal fait l’aller-retour vers un satellite à ~36 000 km).",s:"CM3 · diapo 13"},
+{id:"c3-22",c:3,l:2,q:"Dans le tableau récapitulatif xDSL, laquelle de ces technologies est symétrique ?",o:["ADSL","RADSL","VDSL","SDSL"],a:3,e:"HDSL, HDSL2 et SDSL sont symétriques (même débit dans les deux sens, codage 2B1Q). ADSL, RADSL et VDSL sont asymétriques (CAP/FDM).",s:"CM3 · diapo 14"},
+{id:"c3-23",c:3,l:2,q:"Quelle technologie xDSL adapte son débit à la qualité de la ligne ?",o:["HDSL","RADSL","SDSL","HDSL2"],a:1,e:"RADSL = Rate Adaptive DSL : 0,6 à 7 Mb/s descendant, 0,128 à 1 Mb/s montant, jusqu’à 5,4 km.",s:"CM3 · diapo 14"},
+{id:"c3-24",c:3,l:2,q:"Dans le tableau xDSL, quelle technologie offre le plus haut débit descendant mais la portée la plus courte ?",o:["ADSL (5,4 km)","HDSL (4,5 km)","SDSL (3,6 km)","VDSL (1,5 km)"],a:3,e:"VDSL : 13 à 53 Mb/s descendant, mais seulement 1,5 km. Règle générale : plus le débit monte, plus la portée sur cuivre baisse.",s:"CM3 · diapo 14"},
+{id:"c3-25",c:3,l:2,q:"Quel est le mode de transmission de l’ADSL dans le tableau récapitulatif ?",o:["Symétrique, 2B1Q avec annulation d’écho","Asymétrique, CAP / FDM","Symétrique, CDMA","Asymétrique, TDMA"],a:1,e:"ADSL : asymétrique, modulation CAP et multiplexage FDM. Le codage 2B1Q avec annulation d’écho concerne HDSL, HDSL2 et SDSL.",s:"CM3 · diapo 14"},
+{id:"c3-26",c:3,l:1,q:"D’après le tableau xDSL, la distance maximale de l’ADSL est de :",o:["1,5 km","3,6 km","4,5 km","5,4 km"],a:3,e:"ADSL et RADSL : 5,4 km ; HDSL et HDSL2 : 4,5 km ; SDSL : 3,6 km ; VDSL : 1,5 km.",s:"CM3 · diapo 14"},
+
+// ===== Chapitre 4 — FTTx et GPON =====
+{id:"c4-01",c:4,l:1,q:"Selon le cours, on parle de très haut débit (THD) à partir de :",o:["10 Mbit/s en download","50 Mbit/s en download et 5 Mbit/s en upload","100 Mbit/s symétriques","1 Gbit/s en download"],a:1,e:"THD : download supérieur à 50 Mbit/s et upload supérieur à 5 Mbit/s.",s:"CM4 · diapo 82"},
+{id:"c4-02",c:4,l:2,q:"Une offre propose 100 Mbit/s en download et 2 Mbit/s en upload. Est-ce du très haut débit au sens du cours ?",o:["Oui, car le download dépasse 50 Mbit/s","Oui, car seul le download compte","Non, car l’upload est inférieur à 5 Mbit/s","Non, car il faut 1 Gbit/s"],a:2,e:"Les deux conditions doivent être réunies : > 50 Mbit/s en download ET > 5 Mbit/s en upload.",s:"CM4 · diapo 82"},
+{id:"c4-03",c:4,l:1,q:"En FTTB (Fiber To The Building), la fibre arrive :",o:["Jusqu’aux prises murales de l’abonné","Jusqu’au pied de l’immeuble, la suite étant en cuivre","Jusqu’au dernier amplificateur","Jusqu’au quartier uniquement"],a:1,e:"FTTB : fibre jusqu’au pied de l’immeuble ; la suite de la liaison est en paire de cuivre.",s:"CM4 · diapo 84"},
+{id:"c4-04",c:4,l:1,q:"En FTTC (Fiber To The Curb), quelle technologie utilise généralement la partie cuivre restante ?",o:["ADSL","RADSL","VDSL2","DOCSIS"],a:2,e:"FTTC : la fibre arrive au sous-répartiteur ; la suite est une paire de cuivre utilisant le VDSL2.",s:"CM4 · diapo 84"},
+{id:"c4-05",c:4,l:1,q:"Le FTTO (Fiber To The Office) correspond à :",o:["Une fibre jusqu’au bureau de poste","Le même principe que le FTTH, mais réservé aux entreprises","Une fibre jusqu’au sous-répartiteur","Une fibre jusqu’au dernier amplificateur"],a:1,e:"FTTO : comme le FTTH, mais réservé aux entreprises.",s:"CM4 · diapo 84"},
+{id:"c4-06",c:4,l:2,q:"Que signifie FTTLA ?",o:["Fiber To The Local Area","Fiber To The Last Amplifier","Fiber To The Line Access","Fiber To The Last Apartment"],a:1,e:"FTTLA = Fibre jusqu’au dernier amplificateur (architecture des réseaux câblés, la fin du lien étant en coaxial).",s:"CM4 · diapo 84"},
+{id:"c4-07",c:4,l:2,q:"Parmi ces architectures, laquelle laisse la portion de cuivre la plus longue jusqu’à l’abonné ?",o:["FTTH","FTTB","FTTC","FTTN"],a:3,e:"Plus la fibre s’arrête loin de l’abonné, plus le cuivre est long : FTTN (quartier/nœud) > FTTC (sous-répartiteur) > FTTB (immeuble) > FTTH (aucun cuivre).",s:"CM4 · diapos 84–85"},
+{id:"c4-08",c:4,l:1,q:"L’OLT est :",o:["Un équipement optique passif placé dans la rue","Un équipement optique actif situé au central télécom","Un équipement actif situé chez l’abonné","Un connecteur 12 fibres"],a:1,e:"OLT : équipement optique actif situé au central (NRO). L’ONT est l’équipement actif chez l’abonné.",s:"CM4 · diapo 86"},
+{id:"c4-09",c:4,l:1,q:"L’équipement optique actif installé dans le logement de l’abonné s’appelle :",o:["OLT","ONT","DSLAM","CMTS"],a:1,e:"ONT (Optical Network Terminal) : chez l’abonné. DSLAM = ADSL, CMTS = câble DOCSIS.",s:"CM4 · diapo 86"},
+{id:"c4-10",c:4,l:1,q:"Le coupleur (splitter) en FTTH-PON est :",o:["Un équipement actif qui amplifie le signal","Un équipement passif qui relie plusieurs ONT à un OLT","Un multiplexeur CWDM alimenté","Un modem DOCSIS"],a:1,e:"Le coupleur est un équipement optique passif : il partage une fibre en plusieurs branches pour relier plusieurs ONT à un OLT.",s:"CM4 · diapo 86 / TD Q4"},
+{id:"c4-11",c:4,l:2,q:"Dans une chaîne FTTH-PON, lequel de ces éléments ne nécessite aucune alimentation électrique ?",o:["L’OLT","L’ONT","Le coupleur optique","Le switch Ethernet du P2P"],a:2,e:"Le coupleur est passif (« Passive » Optical Network). OLT, ONT et switch sont des équipements actifs.",s:"CM4 · diapos 86 et 95"},
+{id:"c4-12",c:4,l:2,q:"Pourquoi des règles de partage sont-elles nécessaires dans le sens montant d’un PON ?",o:["Pour que chaque abonné ne reçoive que ses propres données","Pour que l’OLT puisse distinguer les signaux provenant de chaque ONT sur la fibre partagée","Pour convertir le signal optique en cuivre","Pour amplifier le signal après le coupleur"],a:1,e:"Descendant : chaque abonné ne doit recevoir que ce qui le concerne. Montant : l’OLT doit recevoir distinctement les signaux de chaque ONT, qui partagent la même fibre.",s:"CM4 · diapo 86"},
+{id:"c4-13",c:4,l:1,q:"En FTTH point-à-point (P2P), chaque abonné dispose :",o:["D’une fibre partagée avec 64 voisins","De sa propre fibre jusqu’au nœud de raccordement optique (NRO)","D’une paire de cuivre VDSL2","D’une longueur d’onde dédiée sur une fibre partagée"],a:1,e:"FTTH dédié ou P2P : une fibre par abonné, de chez lui jusqu’au NRO de son fournisseur d’accès.",s:"CM4 · diapo 89"},
+{id:"c4-14",c:4,l:2,q:"Pourquoi le P2P est-il techniquement la solution la plus évolutive ?",o:["Parce que le coupleur est passif","Parce que le FAI contrôle mieux les débits et peut augmenter la bande passante d’un abonné sans toucher aux autres","Parce qu’il coûte moins cher que le GPON","Parce qu’il n’a pas besoin de fibre"],a:1,e:"Avec une fibre dédiée, le FAI contrôle davantage les débits et peut augmenter la bande passante au besoin.",s:"CM4 · diapo 89"},
+{id:"c4-15",c:4,l:2,q:"Quel frein au déploiement du FTTH P2P est cité dans le cours ?",o:["Une portée limitée à 1,5 km","Des barrières administratives (syndic, copropriété) et un coût plus élevé","L’impossibilité de dépasser 13,7 Mb/s","Le besoin d’une parabole"],a:1,e:"Le FTTH dédié coûte plus cher, et des barrières administratives (syndic d’immeuble, copropriété) peuvent gêner son déploiement.",s:"CM4 · diapo 89"},
+{id:"c4-16",c:4,l:1,q:"En GPON, combien d’abonnés peut-on mettre au maximum sur un même arbre ?",o:["8","16","32","64"],a:3,e:"Jusqu’à 64 abonnés sur un même arbre (tronc GPON).",s:"CM4 · diapo 94"},
+{id:"c4-17",c:4,l:1,q:"Le débit d’un arbre GPON est de :",o:["1244 Mb/s descendant et 2488 Mb/s montant","2488 Mb/s descendant et 1244 Mb/s montant, partagés","10 Gb/s symétriques dédiés","100 Mb/s par abonné garantis"],a:1,e:"Arbre GPON : 2488 Mb/s partagés en download et 1244 Mb/s en upload.",s:"CM4 · diapo 94 / TD Q5"},
+{id:"c4-18",c:4,l:2,q:"Les 64 abonnés d’un arbre GPON téléchargent tous en même temps au maximum. Quel débit descendant moyen obtient chacun ?",o:["≈ 19,4 Mb/s","≈ 38,9 Mb/s","≈ 77,8 Mb/s","2488 Mb/s"],a:1,e:"2488 / 64 ≈ 38,9 Mb/s. En pratique ce cas n’arrive presque jamais (mutualisation statistique).",s:"CM4 · diapo 94 (calcul)"},
+{id:"c4-19",c:4,l:2,q:"Un arbre GPON est partagé par 16 abonnés. Débit descendant par abonné si tous saturent le lien :",o:["≈ 77,8 Mb/s","≈ 155,5 Mb/s","≈ 311 Mb/s","≈ 38,9 Mb/s"],a:1,e:"2488 / 16 = 155,5 Mb/s. Moins d’abonnés par arbre = plus de débit garanti, mais plus de fibres à déployer.",s:"CM4 · diapo 94 (calcul)"},
+{id:"c4-20",c:4,l:2,q:"Pourquoi est-il difficile d’augmenter la bande passante d’un réseau GPON existant ?",o:["Il faut changer simultanément l’OLT et les ONT de chaque abonné","Il faut remplacer toute la fibre","Il faut ajouter un amplificateur dans chaque immeuble","La norme interdit toute évolution"],a:0,e:"Pour monter en débit, il faut changer en même temps l’OLT et l’ONT de chaque abonné de l’arbre.",s:"CM4 · diapo 94"},
+{id:"c4-21",c:4,l:1,q:"En GPON, un « arbre » correspond à :",o:["Une fibre entre le point de mutualisation (PM) et le NRO","L’ensemble des ONT d’une ville","Une paire de cuivre par abonné","Un câble sous-marin"],a:0,e:"Chaque arbre représente une fibre entre le point de mutualisation et le NRO.",s:"CM4 · diapo 94"},
+{id:"c4-22",c:4,l:1,q:"Dans l’architecture GPON du cours, où se trouve le coupleur optique passif ?",o:["Dans le NRO","Au point de mutualisation (PM)","Dans chaque logement","Sur la dorsale Internet"],a:1,e:"Dorsale Internet → NRO → une fibre 2,5 Gb/s pour 64 clients → PM (coupleur optique passif) → logements.",s:"CM4 · diapo 93"},
+{id:"c4-23",c:4,l:2,q:"Dans le schéma GPON du cours, le NRO est relié à la dorsale Internet par une fibre de :",o:["1244 Mb/s","2,5 Gb/s","10 Gb/s","100 Mb/s"],a:2,e:"Dorsale → NRO : fibre 10 Gb/s ; NRO → PM : une fibre 2,5 Gb/s pour 64 clients ; upload 1244 Mb/s.",s:"CM4 · diapo 93"},
+{id:"c4-24",c:4,l:2,q:"Pourquoi un FAI peut-il vendre plusieurs centaines de Mb/s à chaque abonné d’un arbre GPON de 2,5 Gb/s ?",o:["Parce que chaque abonné a une longueur d’onde dédiée","Parce que tous les abonnés ne consomment pas au maximum en même temps : le risque de saturation est statistiquement quasi nul","Parce que le coupleur multiplie le débit","Parce que l’upload compense le download"],a:1,e:"C’est la mutualisation statistique : même au pic du soir, le risque de saturation est « statistiquement quasi nul » selon le schéma du cours.",s:"CM4 · diapos 93–94"},
+{id:"c4-25",c:4,l:1,q:"Dans le tableau comparatif, les longueurs d’onde du GPON actuel sont :",o:["1310 nm descendant / 1490 nm montant","1490 nm descendant / 1310 nm montant","1550 nm dans les deux sens","850 nm descendant / 1300 nm montant"],a:1,e:"GPON : 1490 nm en descendant, 1310 nm en montant. La génération suivante passe à 1577 / 1270 nm.",s:"CM4 · diapo 98"},
+{id:"c4-26",c:4,l:1,q:"D’après le tableau GPON / GE-PON / P2P, la distance typique de ces architectures est :",o:["1,5 km","5,4 km","20 km","100 km"],a:2,e:"Distance typique : 20 km pour toutes les colonnes du tableau.",s:"CM4 · diapo 98"},
+{id:"c4-27",c:4,l:2,q:"En FTTH point-à-point (Active Ethernet), quel équipement distribue les fibres des abonnés côté central ?",o:["Un coupleur optique passif","Un switch (actif)","Un satellite","Un DSLAM"],a:1,e:"Sur le schéma : PON = OLT + splitter passif ; point-à-point = switch actif avec une fibre par abonné (100 à 1000 Mb/s par abonné).",s:"CM4 · diapo 98"},
+{id:"c4-28",c:4,l:2,q:"Le WDM-PON se distingue du GPON parce que :",o:["Il utilise du cuivre VDSL2 en fin de ligne","Il attribue une longueur d’onde (couleur de lumière) dédiée à chaque abonné","Il limite chaque arbre à 8 abonnés","Il fonctionne uniquement en 850 nm"],a:1,e:"WDM-PON : une longueur d’onde dédiée par client, typiquement 1 Gb/s montant/descendant dédié, portée plus longue que GPON ou GE-PON ; technologie émergente.",s:"CM4 · diapo 92"},
+{id:"c4-29",c:4,l:1,q:"Quelle topologie de base correspond à un réseau PON (OLT → coupleurs → abonnés) ?",o:["L’anneau","Le maillage","L’arbre","Le bus"],a:2,e:"Topologies du cours : anneau, maillage, étoile, arbre. Un PON avec coupleurs successifs forme un arbre.",s:"CM4 · diapo 97"},
+{id:"c4-30",c:4,l:2,q:"Le connecteur MPO se caractérise par :",o:["Une seule fibre, format carré","Une seule fibre, format miniature","12 fibres en ruban dans un seul connecteur","Un port RJ45 intégré"],a:2,e:"MPO : connecteur 12 fibres (ruban). LC et SC sont des connecteurs à une fibre (LC plus petit que SC).",s:"CM4 · diapo 96"},
+{id:"c4-31",c:4,l:1,q:"Dans la chaîne d’équipements FTTH (catalogue du cours), quel élément est installé chez l’abonné au bout du câble 1FO/2FO ?",o:["L’ODF","Le SRO","La PTO (prise terminale optique)","La boîte de jonction"],a:2,e:"Chaîne : ODF (au NRO) → boîte de jonction → SRO → splitter → boîte pied d’immeuble → boîte d’étage → câble 1FO/2FO → PTO.",s:"CM4 · diapo 88"},
+{id:"c4-32",c:4,l:2,q:"Quels rapports de division proposent les splitters SC/APC du catalogue FTTH ?",o:["1×2 uniquement","1×4, 1×8, 1×16, 1×32, 1×64","1×100 et 1×128","2×2 uniquement"],a:1,e:"Splitters 1×4 / 1×8 / 1×16 / 1×32 / 1×64 : le 1×64 correspond au maximum d’abonnés par arbre GPON.",s:"CM4 · diapo 88"},
+{id:"c4-33",c:4,l:1,q:"Selon la diapo « Pourquoi la fibre », un seul câble à fibre peut transporter :",o:["100 Gbps sur 1 km","Plus de 50 Tbps sur plus de 5 000 km","13,7 Mbps sur 5,4 km","2,5 Gbps sur 20 km"],a:1,e:"Comparaison du cours : 2400 paires de cuivre ≈ 100 Gbps sur 1 km, contre une seule fibre > 50 Tbps sur > 5 000 km.",s:"CM4 · diapo 81"},
+{id:"c4-34",c:4,l:2,q:"L’absence de conducteur métallique dans la fibre apporte quel bénéfice ?",o:["Une plus grande résistance aux courbures","Pas de problème de mise à la terre ni de diaphonie (crosstalk)","Une alimentation électrique intégrée","Un débit limité à 1 Gb/s"],a:1,e:"Tableau « Feature / Benefit » : no metallic conductors → no grounding problems, no crosstalk. Passive → pas d’alimentation ; difficult to tap → très sécurisé.",s:"CM4 · diapo 81"},
+{id:"c4-35",c:4,l:2,q:"Le GPON est moins coûteux à déployer que le P2P, mais :",o:["Il ne permet pas d’ajuster facilement le débit de chaque abonné","Il ne dépasse pas 13,7 Mb/s","Il nécessite une parabole","Il ne fonctionne que pour les entreprises"],a:0,e:"La fibre partagée (PON) est moins coûteuse, mais ne permet pas d’ajuster facilement le débit ; le débit est partagé entre les clients raccordés au même point.",s:"CM4 · diapo 91"},
+
+// ===== Calculs — bilan de liaison optique =====
+{id:"k-01",c:5,l:1,q:"Liaison à 1310 nm : Ptx = 0 dBm, sensibilité Prx,min = −28 dBm. Le budget de puissance disponible vaut :",o:["−28 dB","28 dB","14 dB","0 dB"],a:1,e:"Budget = Ptx − Prx,min = 0 − (−28) = 28 dB.",s:"TD · Ex. 2 a) (autres valeurs)"},
+{id:"k-02",c:5,l:1,q:"Même liaison : 2 connecteurs à 0,5 dB, 6 épissures à 0,1 dB et une marge système de 3 dB. Les pertes fixes (marge incluse) valent :",o:["1,6 dB","3,6 dB","4,6 dB","9,6 dB"],a:2,e:"2 × 0,5 + 6 × 0,1 + 3 = 1 + 0,6 + 3 = 4,6 dB.",s:"TD · Ex. 2 b) (autres valeurs)"},
+{id:"k-03",c:5,l:2,q:"Budget 28 dB, pertes fixes 4,6 dB, atténuation α = 0,35 dB/km. Distance maximale franchissable :",o:["≈ 66,9 km","≈ 80 km","≈ 93,6 km","≈ 23,4 km"],a:0,e:"dmax = (Budget − pertes fixes) / α = (28 − 4,6) / 0,35 = 23,4 / 0,35 ≈ 66,9 km.",s:"TD · Ex. 2 c) (autres valeurs)"},
+{id:"k-04",c:5,l:2,q:"Même liaison (Ptx = 0 dBm, α = 0,35 dB/km, connecteurs + épissures = 1,6 dB) sur d = 30 km. Puissance reçue :",o:["−10,5 dBm","−12,1 dBm","−15,1 dBm","−27,9 dBm"],a:1,e:"Pertes = 30 × 0,35 + 1,6 = 10,5 + 1,6 = 12,1 dB → Prx = 0 − 12,1 = −12,1 dBm. La marge système n’est pas une perte physique : on ne la retire pas ici.",s:"TD · Ex. 2 d) (autres valeurs)"},
+{id:"k-05",c:5,l:2,q:"Avec Prx = −12,1 dBm et une sensibilité de −28 dBm, l’écart entre la puissance reçue et la sensibilité vaut :",o:["12,1 dB","12,9 dB","15,9 dB","40,1 dB"],a:2,e:"Marge résiduelle = Prx − Prx,min = −12,1 − (−28) = 15,9 dB, largement au-dessus des 3 dB de marge requise.",s:"TD · Ex. 2 d) (autres valeurs)"},
+{id:"k-06",c:5,l:2,q:"On ajoute à cette liaison un splitter passif de 17 dB de perte d’insertion (budget 28 dB, pertes fixes 4,6 dB, α = 0,35 dB/km). Nouvelle distance maximale :",o:["≈ 18,3 km","≈ 48,6 km","≈ 66,9 km","≈ 6,4 km"],a:0,e:"dmax = (28 − 4,6 − 17) / 0,35 = 6,4 / 0,35 ≈ 18,3 km. Un splitter consomme une grosse part du budget.",s:"TD · Ex. 2 e) (autres valeurs)"},
+{id:"k-07",c:5,l:1,q:"Une fibre a une atténuation linéique de 0,2 dB/km. Sur 60 km, la perte fibre vaut :",o:["0,3 dB","6 dB","12 dB","60 dB"],a:2,e:"Perte = α × d = 0,2 × 60 = 12 dB.",s:"TD · Q15 (autres valeurs)"},
+{id:"k-08",c:5,l:2,q:"Une fibre de 25 km présente une perte linéique totale de 6,25 dB. Son atténuation α vaut :",o:["0,25 dB/km","0,4 dB/km","4 dB/km","156 dB/km"],a:0,e:"α = perte / distance = 6,25 / 25 = 0,25 dB/km (valeur typique à 1550 nm).",s:"TD · Q15 (raisonnement inverse)"},
+{id:"k-09",c:5,l:1,q:"Dans un bilan optique, 2 connecteurs de 0,5 dB et 10 épissures de 0,1 dB s’ajoutent comme :",o:["Un gain de 2 dB","Une perte fixe de 2 dB à additionner","Une distance supplémentaire de 2 km","Une latence de 2 ms"],a:1,e:"Connecteurs et épissures sont des pertes fixes en dB, indépendantes de la longueur : 2 × 0,5 + 10 × 0,1 = 2 dB.",s:"TD · Q18"},
+{id:"k-10",c:5,l:2,q:"À quoi sert la marge système dans un bilan de liaison ?",o:["À atténuer artificiellement la puissance émise","À remplacer la sensibilité du récepteur","À absorber le vieillissement, les réparations (épissures ajoutées) et les variations d’exploitation","Elle est nulle si la fibre est neuve"],a:2,e:"La marge (souvent 3 dB) garde de la réserve pour le vieillissement des composants, les futures réparations et les variations de température.",s:"TD · Q16"},
+{id:"k-11",c:5,l:2,q:"Le calcul donne une puissance reçue de −27 dBm pour un récepteur de sensibilité −26 dBm. La liaison :",o:["Fonctionne avec 1 dB de marge","Fonctionne avec 53 dB de marge","Ne fonctionne pas : le signal est 1 dB sous la sensibilité","Fonctionne seulement à 1310 nm"],a:2,e:"Il faut Prx ≥ Prx,min. −27 dBm < −26 dBm : le signal est trop faible de 1 dB.",s:"TD · Ex. 2 (raisonnement)"},
+{id:"k-12",c:5,l:2,q:"Un émetteur à +2 dBm passe dans une liaison de 11,8 dB de pertes totales. La puissance reçue vaut :",o:["+13,8 dBm","−9,8 dBm","−11,8 dBm","−23,6 dBm"],a:1,e:"En dB, on soustrait : Prx = Ptx − pertes = 2 − 11,8 = −9,8 dBm. (C’est le cas d = 40 km de l’exercice 2 du TD.)",s:"TD · Ex. 2 d)"}
+];
+const C={1:"Ch. 1 · Introduction et supports filaires",2:"Ch. 2 · Supports immatériels",3:"Ch. 3 · Accès fixe haut débit",4:"Ch. 4 · FTTx et GPON",5:"Calculs · Bilan de liaison"};
+const S={1:"Ch. 1",2:"Ch. 2",3:"Ch. 3",4:"Ch. 4",5:"Calculs"};
+const LV={1:"Moyen",2:"Difficile"};
+const AB="ABCD";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+let H={};
+try{H=JSON.parse(localStorage.getItem("rf-qcm-v1")||"{}").h||{}}catch(e){H={}}
+const save=()=>{try{localStorage.setItem("rf-qcm-v1",JSON.stringify({h:H}))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const perm={};
+const P=id=>perm[id]||(perm[id]=shuf([0,1,2,3]));
+const record=(id,ok)=>{const h=H[id]||[0,0,0];h[0]=ok?1:0;h[1]++;if(ok)h[2]++;H[id]=h;save()};
+const isErr=id=>H[id]&&H[id][0]===0;
+
+const optBtn=(q,ix,k,cls,dis)=>`<button class="opt ${cls}" data-q="${q.id}" data-i="${ix}"${dis?" disabled":""}><b>${AB[k]}</b><span>${esc(q.o[ix])}</span></button>`;
+const fbHTML=(q,pk)=>{const ok=pk===q.a;const k=P(q.id).indexOf(q.a);return `<div class="fb ${ok?"ok":"ko"}" role="status"><strong>${ok?"Bonne réponse":(pk<0?"Sans réponse":"Mauvaise réponse")+" — la bonne réponse était "+AB[k]}</strong><p>${esc(q.e)}</p><small>Source : ${esc(q.s)}</small></div>`};
+const metaHTML=q=>`<span class="tag">${esc(C[q.c])}</span><span class="tag${q.l===2?" d":""}">${LV[q.l]}</span>`;
+
+/* ---------- Entraînement ---------- */
+const st={ch:"all",lv:"all",err:false,list:[],i:0,ans:{}};
+function chips(){
+  $("#f-ch").innerHTML=[["all","Toutes"],...[1,2,3,4,5].map(c=>[String(c),S[c]])].map(([v,t])=>`<button class="chip" data-ch="${v}" aria-pressed="${st.ch===v}">${t}</button>`).join("");
+  $("#f-lv").innerHTML=[["all","Tous"],["1","Moyen"],["2","Difficile"]].map(([v,t])=>`<button class="chip" data-lv="${v}" aria-pressed="${st.lv===v}">${t}</button>`).join("");
+  $("#f-err").setAttribute("aria-pressed",st.err);
+}
+function build(){
+  const l=Q.filter(q=>(st.ch==="all"||String(q.c)===st.ch)&&(st.lv==="all"||String(q.l)===st.lv)&&(!st.err||isErr(q.id)));
+  st.list=shuf(l.map(q=>q.id));st.i=0;st.ans={};
+  chips();draw();
+}
+function draw(){
+  const box=$("#card");
+  if(!st.list.length){box.innerHTML=`<div class="empty">${st.err?"Aucune erreur enregistrée pour ce filtre. Bravo, ou réponds d'abord à quelques questions.":"Aucune question pour ce filtre."}</div>`;sess();return}
+  const q=byId[st.list[st.i]],pk=st.ans[q.id],done=pk!==undefined;
+  const order=P(q.id);
+  box.innerHTML=`<div class="meta"><span>Question ${st.i+1} / ${st.list.length}</span>${metaHTML(q)}</div>
+  <h2 class="qtext">${esc(q.q)}</h2>
+  <div class="opts">${order.map((ix,k)=>optBtn(q,ix,k,done?(ix===q.a?"ok":ix===pk?"ko":"dim"):"",done)).join("")}</div>
+  ${done?fbHTML(q,pk):""}
+  <div class="row"><button class="btn" id="prev"${st.i?"":" disabled"}>← Précédente</button><button class="btn p" id="next">${st.i<st.list.length-1?"Suivante →":"Nouvelle série"}</button><span class="hint">Clavier : A–D pour répondre, → pour continuer</span></div>`;
+  sess();
+}
+function sess(){
+  const a=Object.keys(st.ans),g=a.filter(id=>st.ans[id]===byId[id].a).length;
+  $("#sess").innerHTML=`${g} / ${a.length}<small>bonnes réponses sur ${st.list.length} questions de la série</small>`;
+}
+function answer(id,ix){
+  if(st.ans[id]!==undefined)return;
+  st.ans[id]=ix;record(id,ix===byId[id].a);draw();prog();
+}
+function next(){if(st.i<st.list.length-1){st.i++;draw()}else build();window.scrollTo({top:Math.max(0,$("#card").getBoundingClientRect().top+scrollY-80)})}
+function prog(){
+  $("#prog").innerHTML=[1,2,3,4,5].map(c=>{const qs=Q.filter(q=>q.c===c),m=qs.filter(q=>H[q.id]&&H[q.id][0]===1).length;return `<div class="pr"><div>${S[c]}<span>${m} / ${qs.length}</span></div><div class="bar"><i style="width:${(m/qs.length*100).toFixed(1)}%"></i></div></div>`}).join("");
+  const n=Q.filter(q=>isErr(q.id)).length;$("#errn").textContent=n?String(n):"";
+}
+
+/* ---------- Examen blanc ---------- */
+let ex={ids:[],pick:{},done:false,t0:Date.now(),t1:0};
+function newExam(){
+  ex={ids:[1,2,3,4,5].flatMap(c=>shuf(Q.filter(q=>q.c===c).map(q=>q.id)).slice(0,4)),pick:{},done:false,t0:Date.now(),t1:0};
+  ex.ids.forEach(id=>delete perm[id]);$("#timer").textContent="00:00";
+  drawExam();
+}
+function drawExam(){
+  $("#exlist").innerHTML=ex.ids.map((id,n)=>{const q=byId[id],pk=ex.pick[id];return `<div class="exq"><div class="meta"><span>Q${n+1}</span>${metaHTML(q)}</div><h3>${esc(q.q)}</h3><div class="opts">${P(id).map((ix,k)=>optBtn(q,ix,k,ex.done?(ix===q.a?"ok":ix===pk?"ko":"dim"):(ix===pk?"sel":""),ex.done)).join("")}</div>${ex.done?fbHTML(q,pk===undefined?-1:pk):""}</div>`}).join("");
+  const left=ex.ids.length-Object.keys(ex.pick).length;
+  $("#ex-left").textContent=ex.done?"":left?`${left} question${left>1?"s":""} sans réponse`:"Toutes les questions ont une réponse";
+  $("#ex-fix").disabled=ex.done;
+  if(ex.done){
+    const g=ex.ids.filter(id=>ex.pick[id]===byId[id].a).length;
+    const per=[1,2,3,4,5].map(c=>{const ids=ex.ids.filter(id=>byId[id].c===c),k=ids.filter(id=>ex.pick[id]===byId[id].a).length;return `<div class="pr"><div>${S[c]}<span>${k} / ${ids.length}</span></div><div class="bar"><i style="width:${k/ids.length*100}%"></i></div></div>`}).join("");
+    $("#exres").innerHTML=`<div class="exres"><div class="score">${g} / 20<small>note de la copie · ${fmt(ex.t1-ex.t0)}</small></div><div class="exbars">${per}</div></div>`;
+  }else $("#exres").innerHTML="";
+}
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function fixExam(){
+  ex.done=true;ex.t1=Date.now();$("#timer").textContent=fmt(ex.t1-ex.t0);
+  ex.ids.forEach(id=>record(id,ex.pick[id]===byId[id].a));
+  drawExam();prog();
+  window.scrollTo({top:Math.max(0,$("#v-examen").getBoundingClientRect().top+scrollY-60)});
+}
+const tick=setInterval(()=>{if(!ex.done)$("#timer").textContent=fmt(Date.now()-ex.t0)},1000);
+
+/* ---------- Erreurs ---------- */
+let armed=false;
+function drawErr(){
+  const ids=Q.filter(q=>isErr(q.id));
+  $("#er-go").disabled=!ids.length;
+  $("#erlist").innerHTML=ids.length?ids.map(q=>`<div class="err"><div class="meta">${metaHTML(q)}</div><h3>${esc(q.q)}</h3><p class="good">✓ ${esc(q.o[q.a])}</p><p>${esc(q.e)}</p><p class="lbl">Source : ${esc(q.s)}</p></div>`).join(""):`<div class="empty">Aucune erreur enregistrée pour l'instant. Réponds à des questions en entraînement ou en examen blanc : celles que tu rates apparaîtront ici.</div>`;
+}
+
+/* ---------- Navigation ---------- */
+const views=["entrainement","examen","fiches","erreurs"];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"entrainement";
+  views.forEach(n=>{$("#v-"+n).hidden=n!==v;const a=$("#n-"+n);if(n===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="erreurs")drawErr();
+  if(v==="examen"&&!ex.ids.length)newExam();
+}
+addEventListener("hashchange",route);
+
+document.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled){
+    const id=o.dataset.q,ix=+o.dataset.i;
+    if(o.closest("#v-entrainement"))answer(id,ix);
+    else if(!ex.done){ex.pick[id]=ix;drawExam()}
+    return;
+  }
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ch){st.ch=t.dataset.ch;build()}
+  else if(t.dataset.lv){st.lv=t.dataset.lv;build()}
+  else if(t.id==="f-err"){st.err=!st.err;build()}
+  else if(t.id==="prev"){if(st.i){st.i--;draw()}}
+  else if(t.id==="next")next();
+  else if(t.id==="ex-new")newExam();
+  else if(t.id==="ex-fix")fixExam();
+  else if(t.dataset.go)document.getElementById(t.dataset.go).scrollIntoView({behavior:"smooth"});
+  else if(t.id==="er-go"){st.ch="all";st.lv="all";st.err=true;location.hash="entrainement";build()}
+  else if(t.id==="er-reset"){
+    if(!armed){armed=true;t.textContent="Confirmer l'effacement";setTimeout(()=>{armed=false;t.textContent="Effacer ma progression"},4000)}
+    else{H={};save();armed=false;t.textContent="Effacer ma progression";drawErr();prog()}
+  }
+});
+document.addEventListener("keydown",e=>{
+  if($("#v-entrainement").hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toUpperCase();
+  if(st.list.length&&"ABCD1234".includes(k)&&k.length===1){const q=byId[st.list[st.i]];const n="ABCD".includes(k)?AB.indexOf(k):+k-1;answer(q.id,P(q.id)[n])}
+  else if(e.key==="ArrowRight"||e.key==="Enter"){if(st.ans[st.list[st.i]]!==undefined){e.preventDefault();next()}}
+  else if(e.key==="ArrowLeft"&&st.i){st.i--;draw()}
+});
+
+const start=d=>{
+  if(d&&d.ex&&d.ex.ids&&d.ex.ids.length)ex=d.ex;
+  if(d&&d.perm)Object.assign(perm,d.perm);
+  build();prog();route();if(ex.ids.length)drawExam();
+};
+window.claude?.hot?.snapshot?.(()=>({ex,perm}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

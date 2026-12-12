@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réseaux fixes à manipuler</title>
+<meta name="claude:search" content="Page de révision interactive pour apprendre en manipulant les notions de réseaux fixes : débit, câbles coaxial, paire torsadée et fibre, décibels, faisceaux hertziens et zone de Fresnel, satellites GEO MEO LEO, FDMA TDMA CDMA, ADSL et VDSL2, FTTx, GPON et bilan de liaison. Chaque atelier propose une animation à piloter avec des curseurs et des boutons, un geste pour mémoriser, l'essentiel à retenir et deux mini-défis, puis des cartes à retourner. Style blanc et bleu canard avec illustrations dessinées ; aussi appelé atelier kinesthésique, simulateur ou fiche de révision animée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4e9eb);--mut:light-dark(#596068,#9aa5a9);--rule:light-dark(#d9dcdf,#26343a);--t:light-dark(#0b5d63,#5fc4ca);--tbg:light-dark(#e5f1f1,#11302f);--soft:light-dark(#f3f6f6,#132024);--card:light-dark(#fff,#0f1a1d);--bad:light-dark(#b3261e,#ff8f85);--badbg:light-dark(#fbeae8,#3b1d1b);--cu:light-dark(#b5652b,#e08f52);--li:light-dark(#e3a008,#ffc53d);--gl:light-dark(#d3ecee,#1b3a3e);--o:light-dark(#d96c1e,#ff9c55);--v:light-dark(#5b4bc4,#a99cff);--sky:light-dark(#3b7dd0,#5b9be6);--land:light-dark(#6fae63,#5c9a52);--gr:light-dark(#dfe8d6,#1d2c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+svg{display:block;width:100%;height:auto;overflow:hidden}
+.lb{font:600 19px Inter,sans-serif;fill:var(--ink)}.ls{font:500 15px Inter,sans-serif;fill:var(--mut)}
+@media(max-width:600px){.lb{font-size:24px}.ls{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0b5d63;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0a464b}}
+:root[data-theme=dark] header{background:#0a464b}
+.hd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+@media(max-width:820px){.hd{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(34px,5.4vw,52px)}
+header p{margin:12px 0 0;max-width:62ch;color:#d6ecec;font-size:17px}
+.pgn{font-size:15px;color:#d6ecec}.pgn b{font:400 44px/1 "Libre Caslon Text",Georgia,serif;color:#fff;margin-right:6px}
+.pgb{height:10px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:10px;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:#ffc53d;border-radius:5px;transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav button{flex:none;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--rule);background:var(--card);font-size:14px;font-weight:500}
+nav button.ok{border-color:var(--t);background:var(--tbg);color:var(--t)}
+</style>
+<header class="band"><div class="wrap hd">
+<div>
+<h1>Réseaux fixes à manipuler</h1>
+<p>Respire : pas besoin de tout relire. Voici l'essentiel des 4 chapitres en 11 ateliers de 5 minutes. Tu bouges, tu touches, tu fais le geste, et le cours se construit sous tes doigts. Les QCM viendront après.</p>
+</div>
+<div><div class="pgn"><b id="pgn">0</b>/ 11 ateliers compris</div><div class="pgb"><i id="pgb"></i></div></div>
+</div></header>
+<nav aria-label="Ateliers"><div class="wrap" id="nav"></div></nav>
+
+<style>
+.at{border-top:1px solid var(--rule)}
+.at:first-of-type{border-top:0}
+.ah{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+.ah span{font-size:14px;font-weight:600;color:var(--t)}
+.ah h2{font-size:clamp(28px,4vw,40px);flex-basis:100%}
+.goal{margin:6px 0 20px;color:var(--mut);max-width:70ch}
+.ag{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--soft);border-radius:14px;padding:clamp(10px,2vw,18px)}
+.ctl{display:grid;gap:4px;margin-top:12px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
+.ctl output{color:var(--t);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:#0b5d63;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.seg button,.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--rule);background:var(--card);font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.p{background:#0b5d63;border-color:#0b5d63;color:#fff}
+.read{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--rule);font-size:15px}
+.read b{color:var(--t)}
+.big{font:400 clamp(26px,3.4vw,34px)/1.1 "Libre Caslon Text",Georgia,serif;color:var(--t)}
+.side h3{font-size:21px;margin:0 0 8px}
+.side section+section{margin-top:22px}
+.geste{padding:14px 16px;border-radius:10px;background:var(--tbg);color:var(--ink)}
+.geste h3{color:var(--t)}
+.side ul{margin:0;padding-left:1.1em}.side li{margin:5px 0}
+.dq{margin:0 0 14px}.dq p{margin:0 0 8px;font-weight:600}
+.dq .o{display:flex;flex-wrap:wrap;gap:6px}
+.dq button{min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--card);font-size:15px;text-align:left}
+.dq button.y{border-color:var(--t);background:var(--tbg)}.dq button.n{border-color:var(--bad);background:var(--badbg)}
+.dq small{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.done{width:100%;margin-top:6px}
+.done[aria-pressed=true]{background:var(--tbg);border-color:var(--t);color:var(--t)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bars>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.bars .tr{height:22px;border-radius:6px;background:var(--card);border:1px solid var(--rule);overflow:hidden}
+.bars i{display:block;height:100%;background:var(--li);transition:width .15s}
+.bars span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.dl{height:14px;border-radius:7px;background:var(--card);border:1px solid var(--rule);overflow:hidden;margin-top:10px}.dl i{display:block;height:100%;width:0;background:var(--t)}
+.drag{cursor:grab;touch-action:none}
+</style>
+<main>
+
+<!-- ============ ATELIER 1 ============ -->
+<section class="at band" id="a1"><div class="wrap">
+<div class="ah"><span>Atelier 1 · Chapitre 1</span><h2>Le débit, c'est un tuyau</h2></div>
+<p class="goal">Tu vas régler le débit et la taille d'un fichier, puis lancer un téléchargement pour sentir la différence entre réception et émission.</p>
+<div class="ag"><div>
+<div class="fig">
+<svg viewBox="0 0 640 220" id="s1" role="img" aria-label="Un tuyau large de l'opérateur vers toi (réception) et un tuyau fin dans l'autre sens (émission)">
+<g transform="translate(14,40)"><rect x="0" y="20" width="96" height="120" rx="6" style="fill:var(--t)"/><line x1="48" y1="20" x2="48" y2="0" style="stroke:var(--t);stroke-width:4"/><circle cx="48" cy="0" r="5" style="fill:var(--li)"/>
+<g style="fill:var(--bg)"><rect x="14" y="36" width="18" height="14"/><rect x="40" y="36" width="18" height="14"/><rect x="66" y="36" width="18" height="14"/><rect x="14" y="62" width="18" height="14"/><rect x="40" y="62" width="18" height="14"/><rect x="66" y="62" width="18" height="14"/><rect x="38" y="104" width="20" height="36"/></g>
+<text x="48" y="166" text-anchor="middle" class="lb">Opérateur</text></g>
+<g transform="translate(528,64)"><rect x="6" y="0" width="86" height="58" rx="5" style="fill:var(--ink)"/><rect x="12" y="6" width="74" height="46" rx="2" style="fill:var(--gl)"/><path d="M0 64h98l-8 10H8z" style="fill:var(--ink)"/><text x="49" y="104" text-anchor="middle" class="lb">Toi</text></g>
+<rect x="128" y="64" width="382" height="50" rx="25" style="fill:var(--gl)"/>
+<rect x="128" y="134" width="382" height="18" rx="9" style="fill:var(--gl)"/>
+<text x="320" y="56" text-anchor="middle" class="ls">Réception (download) : opérateur → toi</text>
+<text x="320" y="176" text-anchor="middle" class="ls">Émission (upload) : toi → extérieur</text>
+<g id="g1d"></g><g id="g1u"></g>
+</svg>
+<div class="ctl"><label for="r1d">Débit de réception <output id="o1d"></output></label><input type="range" id="r1d" min="0" max="8" value="5"></div>
+<div class="ctl"><label for="r1f">Fichier à télécharger <output id="o1f"></output></label><input type="range" id="r1f" min="0" max="5" value="3"></div>
+<div class="seg"><button class="btn p" id="b1">Lancer le téléchargement</button></div>
+<div class="dl"><i id="b1bar"></i></div>
+<div class="read" id="t1"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Tire vers toi une grosse corde à deux mains : c'est la réception, le gros tuyau. Puis pousse un petit fil d'un doigt : c'est l'émission, le petit tuyau.</p></section>
+<section><h3>À retenir</h3><ul>
+<li>Débit = quantité d'information par seconde, en <b>bits</b>/s. 1 octet = 8 bits : Mo × 8 = Mbit.</li>
+<li><b>Réception</b> (opérateur → toi) = le plus important. Une box « 20 Méga » = 20 Mbit/s en réception ; l'émission est bien plus faible (≈ 1 Méga).</li>
+<li>Haut débit : &gt; 256 kbit/s. Très haut débit : &gt; 50 Mbit/s ↓ et &gt; 5 Mbit/s ↑.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a1"></div></section>
+<button class="btn done" data-done="a1" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 2 ============ -->
+<section class="at band" id="a2"><div class="wrap">
+<div class="ah"><span>Atelier 2 · Chapitre 1</span><h2>Ouvre les câbles</h2></div>
+<p class="goal">Choisis un câble, touche chacune de ses couches pour savoir à quoi elle sert. Sur la paire torsadée, torsade et détorsade les fils et regarde le parasite.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" id="seg2" style="margin:0 0 10px"><button data-v="coax" aria-pressed="true">Coaxial</button><button data-v="paire" aria-pressed="false">Paire torsadée</button><button data-v="fibre" aria-pressed="false">Fibre optique</button></div>
+<svg viewBox="0 0 640 270" id="s2" role="img" aria-label="Coupe du câble choisi et vue de côté">
+<g id="g2x"></g><g id="g2r"></g>
+</svg>
+<div class="seg" id="seg2b"></div>
+<div class="read" id="t2">Touche une couche du câble.</div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Croise tes deux index et fais-les tourner l'un autour de l'autre : c'est la paire torsadée. Puis serre un poing dans l'autre main : l'âme de cuivre dans sa tresse, c'est le coaxial.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>Coaxial</b> : 1<sup>er</sup> support des LAN, ≈ 10 Mbit/s sur 1 km. RG-58 50 Ω = Ethernet fin, RG-59 75 Ω = TV câble.</li>
+<li><b>Paire torsadée</b> : la torsade limite interférences et diaphonie (NEXT). UTP = sans blindage (le plus utilisé), FTP = feuille d'alu, STP = tresse, SFTP = les deux.</li>
+<li><b>Fibre</b> : cœur en silice + gaine optique d'indice plus <b>faible</b>, qui garde la lumière dans le cœur. Monomode 8/125 µm, multimode 62,5/125 ou 50/125.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a2"></div></section>
+<button class="btn done" data-done="a2" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 3 ============ -->
+<section class="at band" id="a3"><div class="wrap">
+<div class="ah"><span>Atelier 3 · Chapitre 1</span><h2>Fais voyager la lumière</h2></div>
+<p class="goal">Envoie des impulsions dans les trois types de fibre. Regarde les rayons arriver : ensemble ou en désordre ? C'est ça, la dispersion.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" id="seg3" style="margin:0 0 10px"><button data-v="saut" aria-pressed="true">Multimode à saut d'indice</button><button data-v="grad" aria-pressed="false">Multimode à gradient d'indice</button><button data-v="mono" aria-pressed="false">Monomode</button></div>
+<svg viewBox="0 0 640 250" id="s3" role="img" aria-label="Rayons lumineux qui traversent la fibre choisie">
+<rect x="70" y="40" width="470" height="160" rx="8" style="fill:var(--gl)" id="c3g"/>
+<rect x="70" y="60" width="470" height="120" id="c3c" style="fill:var(--card)"/>
+<rect x="8" y="95" width="56" height="50" rx="6" style="fill:var(--ink)"/><text x="36" y="126" text-anchor="middle" style="font:700 13px Inter;fill:var(--bg)" id="t3src">LED</text>
+<g id="g3p"></g><g id="g3d"></g>
+<line x1="560" y1="40" x2="560" y2="200" style="stroke:var(--rule);stroke-width:2"/>
+<path id="p3o" d="" style="fill:none;stroke:var(--li);stroke-width:4"/>
+<text x="600" y="226" text-anchor="middle" class="ls">reçu</text>
+<text x="300" y="232" text-anchor="middle" class="ls" id="t3lab">cœur large : les rayons zigzaguent</text>
+</svg>
+<div class="read" id="t3"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Main à plat qui zigzague devant toi : saut d'indice. Main qui ondule doucement : gradient d'indice. Un seul doigt pointé tout droit : monomode.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>Saut d'indice</b> : cœur large, grande dispersion, 20–300 MHz·km, peu utilisée.</li>
+<li><b>Gradient d'indice</b> : trajectoire sinusoïdale, 600–3000 MHz·km, 62,5 ou 50 µm : la plus utilisée en <b>LAN</b>.</li>
+<li><b>Monomode</b> : cœur ≈ 8 µm, quasi tout droit (~50 km), &gt; 10 GHz, <b>laser seulement</b>, pour les <b>WAN</b>.</li>
+<li>La lumière va dans un seul sens : 1 liaison = <b>2 fibres</b>. DEL : 100 000 h, pas chère. Laser : 1300/1550 nm, 10 000 h, chère, très sensible à la température.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a3"></div></section>
+<button class="btn done" data-done="a3" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 4 ============ -->
+<section class="at band" id="a4"><div class="wrap">
+<div class="ah"><span>Atelier 4 · Chapitres 1 et 2</span><h2>Le signal s'épuise : les décibels</h2></div>
+<p class="goal">Allonge le câble et regarde combien de puissance il reste sur chaque support. Puis joue avec les dBm pour comprendre « 0 dBm = 1 mW ».</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="ctl" style="margin-top:0"><label for="r4">Longueur du câble <output id="o4"></output></label><input type="range" id="r4" min="0" max="60" step="0.1" value="5"></div>
+<div class="bars" id="bars4"></div>
+<p class="note">Valeurs de la courbe du CM2 : coaxial ≈ 60 dB/km, guide circulaire ≈ 2 dB/km, fibre ≈ 0,5 dB/km (le TD prend 0,2 à 0,25 dB/km à 1550 nm).</p>
+<div class="read" id="t4"></div>
+<div class="ctl" style="margin-top:18px"><label for="r4b">Puissance en dBm <output id="o4b"></output></label><input type="range" id="r4b" min="-40" max="10" step="1" value="0"></div>
+<div class="read"><span class="big" id="t4b"></span><div id="t4c" style="margin-top:6px"></div></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Descends un escalier avec ta main : chaque kilomètre enlève α dB. Quand ta main a descendu 10 marches de 1 dB, la puissance est divisée par 10.</p></section>
+<section><h3>À retenir</h3><ul>
+<li>Atténuation linéique α en <b>dB/km</b> ; les pertes en dB s'<b>additionnent</b> : perte = α × d.</li>
+<li>−3 dB = puissance divisée par 2 ; −10 dB = divisée par 10 ; −20 dB = par 100.</li>
+<li><b>dBm</b> = puissance absolue, référence 1 mW : 0 dBm = 1 mW, +10 dBm = 10 mW, −30 dBm = 1 µW.</li>
+<li>Fenêtre <b>1550 nm</b> = atténuation la plus faible. Dispersion : ps/(nm·km). Bande passante × longueur : MHz·km.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a4"></div></section>
+<button class="btn done" data-done="a4" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 5 ============ -->
+<section class="at band" id="a5"><div class="wrap">
+<div class="ah"><span>Atelier 5 · Chapitre 2</span><h2>Vise l'autre antenne : le faisceau hertzien</h2></div>
+<p class="goal">Écarte les antennes, change la fréquence, puis fais monter l'immeuble (glisse-le vers le haut). S'il touche l'ellipse de Fresnel, la liaison souffre.</p>
+<div class="ag"><div>
+<div class="fig">
+<svg viewBox="0 0 640 300" id="s5" role="img" aria-label="Deux antennes sur des pylônes, l'ellipse de Fresnel entre elles et un immeuble au milieu">
+<path d="M0 262 C120 250 200 268 320 258 S520 250 640 264 V300 H0Z" style="fill:var(--gr)"/>
+<g id="tw"></g>
+<ellipse id="e5" cx="320" cy="110" rx="250" ry="20" style="fill:var(--t);fill-opacity:.16;stroke:var(--t);stroke-width:2"/>
+<line x1="70" y1="110" x2="570" y2="110" style="stroke:var(--t);stroke-width:1.5;stroke-dasharray:6 6"/>
+<g id="g5w"></g>
+<g id="b5" class="drag"><rect id="b5r" x="292" y="180" width="56" height="80" rx="3" style="fill:var(--mut)"/><g id="b5win"></g><rect x="300" y="160" width="40" height="30" style="fill:transparent"/></g>
+<text x="320" y="292" text-anchor="middle" class="ls">↕ glisse l'immeuble</text>
+<text x="320" y="30" text-anchor="middle" class="lb" id="t5s"></text>
+</svg>
+<div class="ctl"><label for="r5d">Distance entre antennes D <output id="o5d"></output></label><input type="range" id="r5d" min="5" max="130" value="30"></div>
+<div class="ctl"><label for="r5f">Fréquence f <output id="o5f"></output></label><input type="range" id="r5f" min="0" max="12" value="2"></div>
+<div class="ctl"><label for="r5h">Hauteur de l'immeuble <output id="o5h"></output></label><input type="range" id="r5h" min="0" max="120" value="60"></div>
+<div class="read" id="t5"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Tes deux poings levés sont les antennes. Écarte-les et dessine entre eux un ballon de rugby avec un doigt : c'est la zone de Fresnel, plus grosse au milieu. Rien ne doit y entrer.</p></section>
+<section><h3>À retenir</h3><ul>
+<li>Liaison entre <b>deux sites fixes</b>, antenne au foyer d'une parabole (faisceau concentré, moins de puissance). Bandes 2–40 GHz, <b>4–6 GHz</b> la plus utilisée (autres diapos : 1–86 et 2–30 GHz).</li>
+<li>7–8 GHz : 25–50 km. 11–15 GHz : gênées par la pluie. 18–38 GHz : liaisons courtes en ville (0–10 km).</li>
+<li>Jusqu'à ≈ <b>100 km</b>, ≈ 155 Mbit/s ; au-delà, des relais (passif = réflecteur, actif = amplifie et retransmet).</li>
+<li>R = 17,3·√(d(D−d)/(D·f)), maximal au <b>milieu</b>. Sans support physique : il faut gérer les fréquences, et chiffrer pour la confidentialité.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a5"></div></section>
+<button class="btn done" data-done="a5" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 6 ============ -->
+<section class="at band" id="a6"><div class="wrap">
+<div class="ah"><span>Atelier 6 · Chapitre 2</span><h2>Lance un satellite</h2></div>
+<p class="goal">Choisis une orbite et observe : le satellite reste-t-il au-dessus de la station ? Envoie un ping pour sentir le temps de trajet. Active la constellation quand il disparaît.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" id="seg6" style="margin:0 0 10px"><button data-v="geo" aria-pressed="true">GEO</button><button data-v="meo" aria-pressed="false">MEO</button><button data-v="leo" aria-pressed="false">LEO</button></div>
+<svg viewBox="0 0 640 340" id="s6" role="img" aria-label="La Terre qui tourne avec une station au sol et un satellite sur l'orbite choisie">
+<circle cx="320" cy="170" r="88" style="fill:none;stroke:var(--rule);stroke-dasharray:4 6"/>
+<circle cx="320" cy="170" r="118" style="fill:none;stroke:var(--rule);stroke-dasharray:4 6"/>
+<circle cx="320" cy="170" r="152" style="fill:none;stroke:var(--rule);stroke-dasharray:4 6"/>
+<g id="g6c"></g>
+<g id="g6e"><circle cx="320" cy="170" r="58" style="fill:var(--sky)"/>
+<path d="M300 125c18-6 34 2 30 14s-22 8-26 20-14 10-18 0 2-28 14-34z M340 175c12-4 26 6 22 20s-18 18-26 8-6-24 4-28z M276 185c8 0 12 10 6 16s-14 2-12-6z" style="fill:var(--land)"/>
+<g transform="translate(378,170)"><path d="M0 -9 L14 0 L0 9Z" style="fill:var(--o)"/></g></g>
+<line id="l6" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--t);stroke-width:2.5"/>
+<g id="g6s"></g>
+<circle id="p6" r="7" cx="-50" cy="-50" style="fill:var(--li)"/>
+<text x="320" y="330" text-anchor="middle" class="ls">Distances non à l'échelle</text>
+<text x="18" y="30" class="lb" id="t6s"></text>
+</svg>
+<div class="seg"><button class="btn p" id="b6p">Envoyer un ping</button><button id="b6c" aria-pressed="false">Constellation</button></div>
+<div class="read" id="t6"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Ton poing est la Terre. Avec l'autre main, tourne loin et doucement, au même rythme que le poing : GEO, toujours au même endroit. Tourne près et vite : LEO, qui passe et disparaît.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>GEO</b> : 36 000 km, fixe pour l'observateur, ≈ 240 ms, <b>3 satellites</b> couvrent la Terre sauf les pôles, jusqu'à 155 Mbit/s.</li>
+<li><b>MEO</b> 2 000–12 000 km (110–150 ms) et <b>LEO</b> 800–2 000 km (≈ 50 ms) : orbites défilantes → <b>constellation</b>.</li>
+<li>Voie montante (station → satellite), le satellite est un <b>simple répéteur</b>, voie descendante. 500 MHz partagés en répéteurs de <b>36 MHz</b>.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a6"></div></section>
+<button class="btn done" data-done="a6" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 7 ============ -->
+<section class="at band" id="a7"><div class="wrap">
+<div class="ah"><span>Atelier 7 · Chapitre 2</span><h2>Partage le satellite : FDMA, TDMA, CDMA</h2></div>
+<p class="goal">Trois stations (Nouakchott, Kiffa, Atar) veulent parler au même satellite. Change la règle de partage, puis touche une station pour voir sa part.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" id="seg7" style="margin:0 0 10px"><button data-v="f" aria-pressed="true">FDMA</button><button data-v="t" aria-pressed="false">TDMA</button><button data-v="c" aria-pressed="false">CDMA</button></div>
+<svg viewBox="0 0 640 260" id="s7" role="img" aria-label="Grille temps et fréquence montrant comment trois stations se partagent le satellite">
+<defs>
+<pattern id="pn" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" style="fill:var(--t)"/></pattern>
+<pattern id="pk" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="5" height="14" style="fill:var(--o)"/></pattern>
+<pattern id="pa" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="4" style="fill:var(--v)"/></pattern>
+<clipPath id="cp7"><rect x="70" y="30" width="540" height="180"/></clipPath>
+</defs>
+<rect x="70" y="30" width="540" height="180" style="fill:var(--card);stroke:var(--rule)"/>
+<g id="g7" clip-path="url(#cp7)"></g>
+<line id="l7" x1="70" y1="24" x2="70" y2="216" style="stroke:var(--ink);stroke-width:2"/>
+<text x="340" y="240" text-anchor="middle" class="ls">temps →</text>
+<text x="40" y="120" text-anchor="middle" class="ls" transform="rotate(-90 40 120)">fréquence →</text>
+</svg>
+<div class="seg" id="seg7b"><button data-s="0" aria-pressed="false">Nouakchott</button><button data-s="1" aria-pressed="false">Kiffa</button><button data-s="2" aria-pressed="false">Atar</button></div>
+<div class="read" id="t7"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">FDMA : empile tes mains à plat l'une au-dessus de l'autre, chacune son étage de fréquence. TDMA : tape dans tes mains chacun son tour, au rythme d'une horloge. CDMA : tout le monde parle en même temps, chacun dans sa langue.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>FDMA</b> : la bande du satellite est coupée en sous-bandes, une par voie.</li>
+<li><b>TDMA</b> : même porteuse pour tous, mais chacun son intervalle de temps → il faut une <b>synchronisation</b>.</li>
+<li><b>CDMA</b> : un <b>code</b> par voie, tout le monde émet en même temps ; on sépare par décodage.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a7"></div></section>
+<button class="btn done" data-done="a7" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 8 ============ -->
+<section class="at band" id="a8"><div class="wrap">
+<div class="ah"><span>Atelier 8 · Chapitre 3</span><h2>Éloigne la maison du central : ADSL et VDSL2</h2></div>
+<p class="goal">Fais glisser la maison le long de la ligne téléphonique. Regarde l'affaiblissement monter et le débit fondre.</p>
+<div class="ag"><div>
+<div class="fig">
+<svg viewBox="0 0 640 338" id="s8" role="img" aria-label="Une maison reliée au central par une ligne de cuivre, et le débit selon la distance">
+<g transform="translate(6,18)"><rect x="0" y="10" width="54" height="56" rx="4" style="fill:var(--t)"/><g style="fill:var(--bg)"><rect x="8" y="20" width="12" height="10"/><rect x="34" y="20" width="12" height="10"/><rect x="8" y="40" width="12" height="10"/><rect x="34" y="40" width="12" height="10"/></g><text x="27" y="84" text-anchor="middle" class="ls">central</text></g>
+<g id="z8"></g>
+<line x1="60" y1="56" id="w8" x2="300" y2="56" style="stroke:var(--cu);stroke-width:5"/>
+<g id="h8" class="drag"><circle cx="0" cy="44" r="34" style="fill:transparent"/><path d="M-22 56v-24l22-18 22 18v24z" style="fill:var(--o)"/><rect x="-6" y="42" width="12" height="14" style="fill:var(--bg)"/></g>
+<g id="ch8"></g>
+<text x="330" y="330" text-anchor="middle" class="ls">distance au central (km) →</text>
+</svg>
+<div class="ctl"><label for="r8">Distance au central <output id="o8"></output></label><input type="range" id="r8" min="0" max="6" step="0.05" value="1"></div>
+<div class="seg"><button id="b8z" aria-pressed="false">Zoomer sur 0–30 Mb/s</button></div>
+<div class="read" id="t8"></div>
+<p class="note">Courbes simplifiées pour jouer ; l'affaiblissement suit un modèle d'environ 15 dB par km.</p>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Tends le bras : ton épaule est le central, ta main est la maison. Parle fort près de l'épaule, puis de plus en plus bas en glissant vers la main : le débit baisse avec la distance.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>ADSL</b> : sur la ligne téléphonique, bande coupée en <b>3</b> (voix, upload, download), séparées par un <b>filtre</b>. Jusqu'à 13,7 Mb/s.</li>
+<li>Affaiblissement &gt; <b>40 dB</b> : plus de TV ; &gt; <b>70 dB</b> : plus d'internet haut débit.</li>
+<li><b>VDSL2</b> : 120 Mb/s ↓ / 60 Mb/s ↑, intéressant jusqu'à <b>1 500 m</b> ; après 1,6 km, pareil que l'ADSL2+. Environ 10× moins cher que la fibre.</li>
+<li>Satellite : unidirectionnel (remontée par la ligne tél.) ou bidirectionnel (le plus courant). Les deux ont un ping élevé.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a8"></div></section>
+<button class="btn done" data-done="a8" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 9 ============ -->
+<section class="at band" id="a9"><div class="wrap">
+<div class="ah"><span>Atelier 9 · Chapitre 4</span><h2>Où s'arrête la fibre ? FTTN, FTTC, FTTB, FTTH</h2></div>
+<p class="goal">Pousse la fibre de plus en plus près de chez toi. Tout ce qui reste après elle, c'est du cuivre.</p>
+<div class="ag"><div>
+<div class="fig">
+<svg viewBox="0 0 640 230" id="s9" role="img" aria-label="Chemin du central jusqu'au logement avec la partie fibre et la partie cuivre">
+<line x1="40" y1="120" x2="600" y2="120" id="cu9" style="stroke:var(--cu);stroke-width:6"/>
+<line x1="40" y1="120" x2="40" y2="120" id="fo9" style="stroke:var(--li);stroke-width:9;stroke-linecap:round"/>
+<g id="d9"></g>
+<g id="st9"></g>
+</svg>
+<div class="ctl"><label for="r9">La fibre va jusqu'à… <output id="o9"></output></label><input type="range" id="r9" min="0" max="3" step="1" value="1"></div>
+<div class="read" id="t9"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Suis ton bras avec l'autre main : épaule = central, coude = quartier (N), poignet = trottoir (C), paume = immeuble (B), bout des doigts = maison (H). Plus ta main avance, plus il y a de fibre.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>FTTN</b> quartier, <b>FTTC</b> sous-répartiteur puis cuivre en <b>VDSL2</b>, <b>FTTB</b> pied d'immeuble, <b>FTTH</b> jusqu'aux prises du logement.</li>
+<li>Autres : FTTO (entreprises), FTTP (locaux), FTTS (rue), FTTCab (armoire), <b>FTTLA</b> (dernier amplificateur, réseaux câblés).</li>
+<li>Pourquoi la fibre : énorme bande passante, faible atténuation, passive, pas de diaphonie, difficile à pirater. 1 fibre &gt; 50 Tbps sur &gt; 5 000 km.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a9"></div></section>
+<button class="btn done" data-done="a9" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 10 ============ -->
+<section class="at band" id="a10"><div class="wrap">
+<div class="ah"><span>Atelier 10 · Chapitre 4</span><h2>Construis ton arbre GPON</h2></div>
+<p class="goal">Choisis le coupleur, le nombre de voisins connectés en même temps, et regarde les paquets : en descendant, tout le monde reçoit tout et chacun garde le sien. Touche une maison pour lui envoyer le paquet.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" id="seg10" style="margin:0 0 10px"><button data-v="gpon" aria-pressed="true">GPON (fibre partagée)</button><button data-v="p2p" aria-pressed="false">Point-à-point (fibre dédiée)</button></div>
+<svg viewBox="0 0 640 330" id="s10" role="img" aria-label="OLT au NRO, une fibre jusqu'au coupleur, puis des branches vers les maisons">
+<text x="14" y="26" class="ls">Internet 10 Gb/s →</text>
+<g id="g10l"></g>
+<g transform="translate(20,138)"><rect width="74" height="48" rx="6" style="fill:var(--t)"/><text x="37" y="30" text-anchor="middle" style="font:700 15px Inter;fill:#fff" id="t10o">OLT</text><text x="37" y="72" text-anchor="middle" class="ls">NRO</text></g>
+<g id="g10c"><path d="M244 146 l26 16 l-26 16z" style="fill:var(--ink)"/><text x="256" y="204" text-anchor="middle" class="ls">coupleur</text><text x="256" y="222" text-anchor="middle" class="ls">(PM)</text></g>
+<g id="g10h"></g><g id="g10p"></g>
+</svg>
+<div class="seg" id="seg10b"><button data-n="8" aria-pressed="false">1 : 8</button><button data-n="16" aria-pressed="false">1 : 16</button><button data-n="32" aria-pressed="true">1 : 32</button><button data-n="64" aria-pressed="false">1 : 64</button><button id="b10u" aria-pressed="false">Sens montant</button></div>
+<div class="ctl"><label for="r10">Voisins qui téléchargent en même temps <output id="o10"></output></label><input type="range" id="r10" min="1" max="32" value="8"></div>
+<div class="read" id="t10"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Ton bras est la fibre qui part du NRO, ta main ouverte est le coupleur, tes doigts écartés sont les ONT des maisons. En GPON, jusqu'à 64 doigts sur une seule main.</p></section>
+<section><h3>À retenir</h3><ul>
+<li><b>OLT</b> = actif, au central (NRO). <b>ONT</b> = actif, chez toi. <b>Coupleur</b> = passif, au point de mutualisation.</li>
+<li>Jusqu'à <b>64</b> abonnés par arbre ; <b>2488</b> Mb/s ↓ et <b>1244</b> Mb/s ↑ partagés ; 1490 nm ↓, 1310 nm ↑ ; ≈ 20 km.</li>
+<li>Monter en débit = changer l'OLT <b>et</b> tous les ONT. P2P : une fibre par abonné, le plus évolutif, mais plus cher (et le syndic peut bloquer). WDM-PON : une couleur de lumière par abonné.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a10"></div></section>
+<button class="btn done" data-done="a10" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ ATELIER 11 ============ -->
+<style>
+.b11{display:flex;height:46px;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--rule);margin-top:8px;position:relative}
+.b11 i{display:block;height:100%;transition:width .2s}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:12px}
+.st div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:4px 4px 4px 12px;font-size:14px}
+.st button{min-width:40px;min-height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--soft);font-weight:700}
+.st b{font-variant-numeric:tabular-nums}
+</style>
+<section class="at band" id="a11"><div class="wrap">
+<div class="ah"><span>Atelier 11 · TD</span><h2>Ton porte-monnaie de décibels : le bilan de liaison</h2></div>
+<p class="goal">Tu as un budget en dB. Chaque connecteur, épissure, kilomètre de fibre ou splitter le dépense. Tant que la barre ne déborde pas, la liaison marche.</p>
+<div class="ag"><div>
+<div class="fig">
+<div class="seg" style="margin-top:0"><button class="btn p" id="b11t">Charger l'exercice 2 du TD</button><button class="btn" id="b11m">Aller à la distance max</button></div>
+<div class="st" id="st11"></div>
+<div class="ctl"><label for="r11">Longueur de fibre d <output id="o11"></output></label><input type="range" id="r11" min="0" max="120" step="0.1" value="40"></div>
+<div class="b11" id="bar11"></div>
+<div class="leg"><span style="--c:var(--li)">fibre α·d</span><span style="--c:var(--cu)">connecteurs</span><span style="--c:var(--mut)">épissures</span><span style="--c:var(--v)">splitter</span><span style="--c:var(--t)">marge</span><span style="--c:var(--bad)">dépassement</span></div>
+<div class="read" id="t11"></div>
+</div>
+</div><div class="side">
+<section class="geste"><h3>Le geste</h3><p style="margin:0">Main grande ouverte : c'est ton budget. À chaque connecteur, épissure ou kilomètre, replie un peu les doigts. Poing fermé : plus de budget, la lumière n'arrive plus assez fort.</p></section>
+<section><h3>À retenir</h3><ul>
+<li>Budget = P<sub>tx</sub> − P<sub>rx,min</sub> (dBm − dBm = dB).</li>
+<li>Pertes fixes = connecteurs + épissures (+ splitter) + marge.</li>
+<li>d<sub>max</sub> = (budget − pertes fixes) / α.</li>
+<li>P<sub>rx</sub> = P<sub>tx</sub> − (α·d + connecteurs + épissures + splitter) : la marge n'est pas une perte réelle, c'est une réserve.</li>
+</ul></section>
+<section><h3>Mini-défi</h3><div data-defi="a11"></div></section>
+<button class="btn done" data-done="a11" aria-pressed="false">J'ai compris cet atelier</button>
+</div></div>
+</div></section>
+
+<!-- ============ CARTES ============ -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+.card{perspective:900px;border:0;background:none;padding:0;min-height:150px;text-align:left}
+.ci{position:relative;display:block;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.card[aria-pressed=true] .ci{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;border-radius:12px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cf{background:var(--soft);border:1.5px solid var(--rule)}
+.cf b{font:400 21px/1.2 "Libre Caslon Text",Georgia,serif}
+.cf small{color:var(--mut);font-size:13px}
+.cb{background:#0b5d63;color:#fff;transform:rotateY(180deg);font-size:15.5px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.ci{transform:none!important}.card[aria-pressed=true] .cf{visibility:hidden}.cb{transform:none}.card:not([aria-pressed=true]) .cb{visibility:hidden}}
+.end{margin-top:30px;padding:20px 22px;border-radius:12px;background:var(--tbg)}
+.end h3{font-size:24px;margin-bottom:6px}.end p{margin:0}
+</style>
+<section class="at band" id="a12"><div class="wrap">
+<div class="ah"><span>Pour finir</span><h2>Retourne les cartes</h2></div>
+<p class="goal">Lis la question, dis la réponse à voix haute, puis touche la carte pour vérifier. Si tu te trompes, refais le geste de l'atelier correspondant.</p>
+<div class="seg" style="margin:0"><button class="btn" id="b12s">Mélanger</button><button class="btn" id="b12r">Tout retourner face cachée</button></div>
+<div class="cards" id="cards"></div>
+<div class="end"><h3>Et ensuite ?</h3><p>Quand tu as fini les 11 ateliers, ouvre ton artifact de QCM, choisis « Moyen » et une seule partie à la fois. Commence par le ch. 4 puis le ch. 3 : ce sont ceux que tu viens de manipuler le plus.</p></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const S=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at||{}){if(k==="text")e.textContent=at[k];else e.setAttribute(k,at[k])}if(par)par.appendChild(e);return e};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nf=(n,d=1)=>n.toLocaleString("fr-FR",{maximumFractionDigits:d});
+const pt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+const drag=(el,svg,fn)=>{el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);const mv=ev=>fn(pt(svg,ev));const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up)};el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);fn(pt(svg,e))})};
+const seg=(id,fn)=>{const box=$(id);box.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;box.querySelectorAll("button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.v)})};
+const anims=[];
+const anim=(el,fn)=>{const a={el,fn,vis:false};anims.push(a);return a};
+const io=new IntersectionObserver(es=>es.forEach(en=>{const a=anims.find(x=>x.el===en.target);if(a)a.vis=en.isIntersecting}),{rootMargin:"100px"});
+const safe=(name,fn)=>{try{fn()}catch(err){console.error(name,err)}};
+
+/* ---------- progression ---------- */
+const NAMES=["Débit","Câbles","Lumière","Décibels","Hertzien","Satellites","Partage","ADSL","FTTx","GPON","Bilan"];
+let done=[];
+try{done=JSON.parse(localStorage.getItem("rf-ateliers-v1")||"[]")}catch(e){done=[]}
+const saveDone=()=>{try{localStorage.setItem("rf-ateliers-v1",JSON.stringify(done))}catch(e){}};
+function prog(){
+  $("#pgn").textContent=done.length;$("#pgb").style.width=done.length/11*100+"%";
+  $("#nav").innerHTML=NAMES.map((n,i)=>`<button data-go="a${i+1}" class="${done.includes("a"+(i+1))?"ok":""}">${done.includes("a"+(i+1))?"✓ ":""}${i+1} · ${n}</button>`).join("")+`<button data-go="a12">Cartes</button>`;
+  document.querySelectorAll("[data-done]").forEach(b=>{const on=done.includes(b.dataset.done);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Atelier compris":"J'ai compris cet atelier"});
+}
+
+/* ---------- mini-défis ---------- */
+const DEF={
+a1:[{q:"Un fichier de 100 Mo avec 20 Mbit/s en réception : combien de temps ?",o:["5 s","40 s","100 s"],a:1,e:"100 Mo × 8 = 800 Mbit ; 800 ÷ 20 = 40 s."},{q:"Une box « 20 Méga » : ces 20 Méga, c'est…",o:["la réception (download)","l'émission (upload)","les deux additionnés"],a:0,e:"Le chiffre annoncé est la réception ; l'émission est bien plus faible (≈ 1 Méga)."}],
+a2:[{q:"Pourquoi torsade-t-on les deux fils d'une paire ?",o:["Pour qu'elle soit plus solide","Pour limiter interférences et diaphonie","Pour transporter de la lumière"],a:1,e:"Tu l'as vu : torsadée, le parasite s'annule presque."},{q:"Dans une fibre, la gaine optique a un indice…",o:["plus grand que le cœur","plus petit que le cœur","égal au cœur"],a:1,e:"Indice plus faible autour → la lumière rebondit et reste dans le cœur."}],
+a3:[{q:"Quelle fibre donne l'impulsion la plus étalée ?",o:["Multimode à saut d'indice","Multimode à gradient d'indice","Monomode"],a:0,e:"Les rayons en zigzag font des chemins de longueurs différentes : ils arrivent en désordre."},{q:"Avec une fibre monomode, on utilise…",o:["uniquement un laser","uniquement une LED","LED ou laser"],a:0,e:"Monomode = laser seulement. Le multimode accepte les deux."}],
+a4:[{q:"Fibre à 0,2 dB/km sur 60 km : quelle perte ?",o:["12 dB","3 dB","60 dB"],a:0,e:"Perte = α × d = 0,2 × 60 = 12 dB."},{q:"0 dBm correspond à…",o:["0 mW","1 mW","10 mW"],a:1,e:"Le dBm prend 1 mW comme référence : 0 dBm = 1 mW."}],
+a5:[{q:"Où l'ellipse de Fresnel est-elle la plus large ?",o:["Près des antennes","Au milieu du trajet","Partout pareil"],a:1,e:"R est maximal à d = D/2 : c'est là qu'un obstacle gêne le plus."},{q:"Une liaison hertzienne de 140 km…",o:["passe sans problème","a besoin de relais","doit passer par la fibre"],a:1,e:"Au-delà d'environ 100 km, il faut des relais."}],
+a6:[{q:"Pourquoi le satellite GEO reste-t-il au-dessus de la même station ?",o:["Il est immobile dans l'espace","Il tourne au même rythme que la Terre","Il est attaché par un câble"],a:1,e:"À 36 000 km, il fait un tour par jour, comme la Terre : il paraît fixe."},{q:"Les satellites LEO ont besoin…",o:["d'une constellation","d'un seul satellite","d'une orbite équatoriale fixe"],a:0,e:"Orbite basse et défilante : un satellite passe vite et disparaît, il en faut plusieurs."}],
+a7:[{q:"Quelle technique impose une synchronisation des stations ?",o:["FDMA","TDMA","CDMA"],a:1,e:"Chacun son créneau de temps : il faut une horloge commune."},{q:"Tout le monde émet en même temps sur toute la bande, et on sépare par décodage :",o:["FDMA","TDMA","CDMA"],a:2,e:"CDMA : un code par station."}],
+a8:[{q:"Une ligne à 55 dB d'affaiblissement :",o:["internet + TV","internet, mais pas la TV","pas d'internet haut débit"],a:1,e:"> 40 dB : plus de TV ; > 70 dB : plus d'internet HD. 55 est entre les deux."},{q:"Le VDSL2 vaut le coup jusqu'à…",o:["1 500 m du central","5 km du central","20 km du central"],a:0,e:"Au-delà de 1,6 km, il retombe au niveau de l'ADSL2+."}],
+a9:[{q:"En FTTC, la partie cuivre utilise…",o:["l'ADSL","le VDSL2","le coaxial"],a:1,e:"Fibre jusqu'au sous-répartiteur, puis VDSL2 sur cuivre."},{q:"Quelle variante laisse le plus de cuivre ?",o:["FTTH","FTTB","FTTN"],a:2,e:"La fibre s'arrête au quartier : tout le reste est en cuivre."}],
+a10:[{q:"64 abonnés téléchargent tous à fond sur un arbre GPON : chacun a environ…",o:["38,9 Mb/s","2488 Mb/s","1 Gb/s"],a:0,e:"2488 ÷ 64 ≈ 38,9 Mb/s. En vrai, ils ne sont jamais tous à fond en même temps."},{q:"Le coupleur (splitter) est…",o:["actif, il faut le brancher","passif, sans électricité","installé chez l'abonné"],a:1,e:"OLT et ONT sont actifs ; le coupleur est passif (le « P » de PON)."}],
+a11:[{q:"Ptx = 0 dBm, sensibilité −28 dBm : quel budget ?",o:["28 dB","−28 dB","14 dB"],a:0,e:"Budget = Ptx − Prx,min = 0 − (−28) = 28 dB."},{q:"La marge système de 3 dB sert à…",o:["augmenter la puissance","garder une réserve (vieillissement, réparations)","rien en pratique"],a:1,e:"On la réserve dans le budget, mais ce n'est pas une perte physique."}]
+};
+document.querySelectorAll("[data-defi]").forEach(box=>{
+  const L=DEF[box.dataset.defi];
+  box.innerHTML=L.map((d,i)=>`<div class="dq" data-k="${i}"><p>${d.q}</p><div class="o">${d.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><small hidden></small></div>`).join("");
+  box.addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b)return;const dq=b.closest(".dq"),d=L[+dq.dataset.k],j=+b.dataset.j;dq.querySelectorAll("button").forEach(x=>x.classList.remove("y","n"));b.classList.add(j===d.a?"y":"n");if(j!==d.a)dq.querySelectorAll("button")[d.a].classList.add("y");const s=dq.querySelector("small");s.hidden=false;s.textContent=(j===d.a?"Oui ! ":"Presque. ")+d.e});
+});
+
+/* ---------- A1 débit ---------- */
+safe("a1",()=>{
+  const D=[1,2,5,8,10,20,50,100,200],F=[[1,"une photo"],[5,"une chanson MP3"],[25,"une appli"],[100,"une vidéo courte"],[700,"un film"],[4000,"un jeu vidéo"]];
+  const gd=$("#g1d"),gu=$("#g1u"),dd=[],uu=[];
+  for(let i=0;i<14;i++)dd.push(S("circle",{r:8,cy:89,style:"fill:var(--li)"},gd));
+  for(let i=0;i<5;i++)uu.push(S("circle",{r:4.5,cy:143,style:"fill:var(--o)"},gu));
+  let dl=null;
+  const ft=s=>s<60?nf(s)+" s":s<3600?Math.floor(s/60)+" min "+Math.round(s%60)+" s":Math.floor(s/3600)+" h "+Math.round(s%3600/60)+" min";
+  const fz=m=>m>=1000?nf(m/1000)+" Go":m+" Mo";
+  function draw(){
+    const d=D[$("#r1d").value],[f,fn]=F[$("#r1f").value],u=d/20;
+    $("#o1d").textContent=d+" Mbit/s";$("#o1f").textContent=fz(f)+" ("+fn+")";
+    const mb=f*8,T=mb/d;
+    $("#t1").innerHTML=`<div class="big">${ft(T)}</div><div style="margin-top:6px">${fz(f)} × 8 = <b>${nf(mb,0)} Mbit</b>, puis ${nf(mb,0)} ÷ ${d} = <b>${ft(T)}</b> en réception.<br>Le même fichier en émission (≈ ${nf(u,2)} Mbit/s, soit 20 fois moins) : <b>${ft(mb/u)}</b>.</div>`;
+  }
+  ["#r1d","#r1f"].forEach(s=>$(s).addEventListener("input",()=>{dl=null;$("#b1bar").style.width="0";draw()}));
+  $("#b1").addEventListener("click",()=>{const d=D[$("#r1d").value],f=F[$("#r1f").value][0];const T=f*8/d;dl={t0:performance.now(),dur:Math.min(6000,Math.max(700,T*120))}});
+  draw();
+  anim($("#s1"),t=>{
+    const d=D[$("#r1d").value],sp=30+70*Math.log10(d*2),su=12+30*Math.log10(d/20*2+1);
+    dd.forEach((c,i)=>c.setAttribute("cx",140+((i*27+t*sp)%360)));
+    uu.forEach((c,i)=>c.setAttribute("cx",498-((i*72+t*su)%360)));
+    if(dl){const p=Math.min(1,(performance.now()-dl.t0)/dl.dur);$("#b1bar").style.width=p*100+"%";if(p>=1)dl=null}
+  });
+});
+
+/* ---------- A2 câbles ---------- */
+safe("a2",()=>{
+  const gx=$("#g2x"),gr=$("#g2r"),bx=$("#seg2b");let mode="coax",twist=true,shield="UTP",noise=[];
+  const L={
+    coax:[[108,"#3a3f44","Gaine extérieure","protège tout le câble."],[90,"#a9b0b6","Tresse métallique","le blindage : protège des perturbations électromagnétiques."],[74,"#f1f1ee","Isolant en plastique","sépare l'âme de la tresse."],[22,"var(--cu)","Âme en cuivre","transporte le signal électrique."]],
+    fibre:[[108,"var(--t)","Gaine extérieure (revêtement)","protège la fibre."],[74,"var(--gl)","Gaine optique","indice de réfraction plus faible que le cœur : elle renvoie la lumière dans le cœur. 125 µm."],[16,"var(--li)","Cœur en silice","là où voyage la lumière : ≈ 8 µm en monomode, 50 ou 62,5 µm en multimode (agrandi ici)."]]
+  };
+  const info=(n,d)=>{$("#t2").innerHTML=`<b>${n}</b> : ${d}`};
+  function cross(){
+    gx.innerHTML="";
+    if(mode==="paire"){
+      const j=S("circle",{cx:140,cy:135,r:108,style:"fill:#8c959c;cursor:pointer"},gx);j.addEventListener("click",()=>info("Gaine",shield==="UTP"?"UTP : pas de blindage, le type le plus utilisé.":"protège les 4 paires."));
+      if(shield==="FTP"||shield==="SFTP"){const c=S("circle",{cx:140,cy:135,r:96,style:"fill:none;stroke:#d9dde0;stroke-width:8;cursor:pointer"},gx);c.addEventListener("click",()=>info("Feuille d'aluminium","écran (FTP). Avec la tresse en plus : SFTP."))}
+      if(shield==="STP"||shield==="SFTP"){const c=S("circle",{cx:140,cy:135,r:shield==="SFTP"?86:96,style:"fill:none;stroke:#b0b6bb;stroke-width:6;stroke-dasharray:3 3;cursor:pointer"},gx);c.addEventListener("click",()=>info("Tresse métallique","blindage au sens strict (STP)."))}
+      const col=["#e07b24","#2e9e5b","#2f6fd0","#8a5a3b"];
+      col.forEach((c,k)=>{const a=k*Math.PI/2+Math.PI/4,cx=140+42*Math.cos(a),cy=135+42*Math.sin(a);const g=S("g",{style:"cursor:pointer"},gx);S("circle",{cx:cx-12,cy,r:14,fill:c},g);S("circle",{cx:cx+12,cy,r:14,fill:"#f4f4f4",stroke:c,"stroke-width":4},g);g.addEventListener("click",()=>info("Une paire","deux fils de cuivre enroulés en hélice l'un autour de l'autre. Un câble réseau en contient 4."))});
+    }else{
+      L[mode].forEach(([r,f,n,d])=>{const c=S("circle",{cx:140,cy:135,r,style:`fill:${f};stroke:var(--bg);stroke-width:2;cursor:pointer`},gx);c.addEventListener("click",()=>{gx.querySelectorAll("circle").forEach(x=>x.style.strokeWidth=2);c.style.stroke="var(--o)";c.style.strokeWidth=5;info(n,d)})});
+    }
+    S("text",{x:140,y:266,"text-anchor":"middle",class:"ls",text:"coupe : touche une couche"},gx);
+  }
+  function right(){
+    gr.innerHTML="";
+    if(mode==="coax"){
+      [[300,108,"#3a3f44"],[350,90,"#a9b0b6"],[400,74,"#f1f1ee"],[450,22,"var(--cu)"]].forEach(([x,h,f])=>S("rect",{x,y:135-h/2,width:630-x,height:h,rx:4,style:`fill:${f}`},gr));
+      S("text",{x:465,y:230,"text-anchor":"middle",class:"ls",text:"vue de côté, couche par couche"},gr);
+      bx.innerHTML="";$("#t2").innerHTML="<b>Coaxial</b> : RG-8/U 50 Ω Ethernet épais · RG-58/U 50 Ω Ethernet fin · RG-59/U 75 Ω TV par câble. Touche une couche.";
+    }else if(mode==="paire"){
+      S("text",{x:465,y:36,"text-anchor":"middle",class:"ls",text:"⚡ parasite électromagnétique"},gr);
+      S("path",{d:"M380 48 l14 14 -10 4 16 18",style:"fill:none;stroke:var(--o);stroke-width:3"},gr);
+      const w1=S("path",{style:"fill:none;stroke:#e07b24;stroke-width:5"},gr),w2=S("path",{style:"fill:none;stroke:#f4f4f4;stroke-width:5"},gr);
+      let a="",b="";for(let x=300;x<=630;x+=6){const y=twist?14*Math.sin((x-300)/14):0;a+=(x===300?"M":"L")+x+" "+(100+y);b+=(x===300?"M":"L")+x+" "+(100-y+(twist?0:22))}
+      w1.setAttribute("d",a);w2.setAttribute("d",b);w2.style.stroke="#9aa0a6";
+      S("rect",{x:300,y:160,width:330,height:80,rx:6,style:"fill:var(--card);stroke:var(--rule)"},gr);
+      S("text",{x:310,y:178,class:"ls",text:"signal reçu"},gr);
+      noise=S("path",{style:"fill:none;stroke:var(--t);stroke-width:2.5"},gr);
+      bx.innerHTML=`<button id="b2t" aria-pressed="${twist}">${twist?"Détorsader les fils":"Torsader les fils"}</button>`+["UTP","FTP","STP","SFTP"].map(s=>`<button data-sh="${s}" aria-pressed="${s===shield}">${s}</button>`).join("");
+    }else{
+      S("rect",{x:300,y:80,width:330,height:110,rx:6,style:"fill:var(--gl)"},gr);
+      S("rect",{x:300,y:112,width:330,height:46,style:"fill:var(--card)"},gr);
+      S("text",{x:465,y:72,"text-anchor":"middle",class:"ls",text:"gaine optique (indice plus faible)"},gr);
+      S("text",{x:465,y:214,"text-anchor":"middle",class:"ls",text:"la lumière rebondit et reste dans le cœur"},gr);
+      const p="M300 135 L340 114 L400 156 L460 114 L520 156 L580 114 L630 140";
+      S("path",{d:p,id:"p2f",style:"fill:none;stroke:var(--li);stroke-width:2;stroke-dasharray:5 5"},gr);
+      noise=S("circle",{r:7,style:"fill:var(--li)"},gr);
+      bx.innerHTML="";$("#t2").innerHTML="<b>Fibre</b> : touche une couche de la coupe.";
+    }
+  }
+  function all(){cross();right()}
+  seg("#seg2",v=>{mode=v;all()});
+  bx.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="b2t"){twist=!twist;right();info(twist?"Fils torsadés":"Fils parallèles",twist?"le parasite touche les deux fils de la même façon : il s'annule presque.":"un fil prend plus de parasite que l'autre : le signal reçu est brouillé.")}else if(b.dataset.sh){shield=b.dataset.sh;all();info(shield,{UTP:"Unshielded Twisted Pair : pas de blindage, le plus utilisé.",FTP:"Foiled Twisted Pair : écran en feuille d'aluminium.",STP:"Shielded Twisted Pair : tresse métallique.",SFTP:"les deux protections : feuille d'alu et tresse."}[shield])}});
+  all();
+  anim($("#s2"),t=>{
+    if(mode==="paire"&&noise.setAttribute){const amp=twist?2.5:20;let d="";for(let x=310;x<=620;x+=4){const y=200+16*Math.sin((x+t*120)/22)+amp*Math.sin(x*1.7+t*9)*Math.sin(x*.37+t*5);d+=(x===310?"M":"L")+x+" "+y.toFixed(1)}noise.setAttribute("d",d)}
+    if(mode==="fibre"){const p=document.getElementById("p2f");if(p){const L=p.getTotalLength(),q=p.getPointAtLength((t*140)%L);noise.setAttribute("cx",q.x);noise.setAttribute("cy",q.y)}}
+  });
+});
+
+/* ---------- A3 lumière ---------- */
+safe("a3",()=>{
+  const gp=$("#g3p"),gd=$("#g3d");let mode="saut",rays=[];
+  const X0=70,X1=540;
+  const INFO={saut:["Multimode à saut d'indice","LED ou laser","cœur large, grande dispersion","20 à 300 MHz·km","peu utilisée"],grad:["Multimode à gradient d'indice","LED ou laser","62,5 ou 50 µm, trajectoire sinusoïdale","600 à 3000 MHz·km","la plus employée en réseau local (LAN)"],mono:["Monomode","laser uniquement","≈ 8 µm, presque en ligne droite (~50 km)","plus de 10 GHz","WAN, longues distances ; support onéreux"]};
+  function build(){
+    gp.innerHTML="";gd.innerHTML="";rays=[];
+    const mono=mode==="mono";
+    $("#c3c").setAttribute("y",mono?112:60);$("#c3c").setAttribute("height",mono?16:120);
+    $("#t3src").textContent=mono?"Laser":"LED";
+    $("#t3lab").textContent={saut:"cœur large : les rayons zigzaguent",grad:"l'indice baisse vers le bord : les rayons ondulent",mono:"cœur minuscule : un seul chemin, tout droit"}[mode];
+    const paths=[];
+    if(mode==="saut"){paths.push(`M${X0} 120 L${X1} 120`);[4,8].forEach(k=>{const dx=(X1-X0)/k;let d=`M${X0} 120`;for(let j=0;j<k;j++)d+=` L${X0+(j+.5)*dx} ${j%2?178:62}`;d+=` L${X1} 120`;paths.push(d)})}
+    else if(mode==="grad"){paths.push(`M${X0} 120 L${X1} 120`);[28,52].forEach(A=>{let d="";for(let x=X0;x<=X1;x+=5)d+=(x===X0?"M":"L")+x+" "+(120+A*Math.sin((x-X0)/(X1-X0)*Math.PI*4)).toFixed(1);paths.push(d)})}
+    else paths.push(`M${X0} 120 L${X1} 120`);
+    const cols=["var(--li)","var(--o)","var(--cu)"];
+    paths.forEach((d,i)=>{const p=S("path",{d,style:`fill:none;stroke:${cols[i]};stroke-width:2;stroke-opacity:.55`},gp);const c=S("circle",{r:7,style:`fill:${cols[i]}`},gd);rays.push({p,c,L:0})});
+    const w={saut:26,grad:10,mono:4}[mode];let o="";for(let y=50;y<=190;y+=3){const g=Math.exp(-((y-120)**2)/(2*w*w));o+=(y===50?"M":"L")+(570+50*g).toFixed(1)+" "+y}
+    $("#p3o").setAttribute("d",o);
+    const I=INFO[mode];$("#t3").innerHTML=`<b>${I[0]}</b> · source : ${I[1]}<br>Cœur : ${I[2]} · bande passante : <b>${I[3]}</b><br>Usage : ${I[4]}<br>Impulsion reçue : <b>${{saut:"très étalée",grad:"un peu étalée",mono:"nette"}[mode]}</b>`;
+  }
+  seg("#seg3",v=>{mode=v;build()});
+  build();
+  anim($("#s3"),t=>{
+    rays.forEach(r=>{if(!r.L)r.L=r.p.getTotalLength()});
+    const L0=rays[0].L,v=170,cyc=(Math.max(...rays.map(r=>r.L))/v)+1.2,tau=t%cyc;
+    rays.forEach((r,i)=>{let s;if(mode==="grad")s=Math.min(r.L,tau*v*(r.L/L0)/(1+.04*i));else s=Math.min(r.L,tau*v);const q=r.p.getPointAtLength(s);r.c.setAttribute("cx",q.x);r.c.setAttribute("cy",q.y);r.c.style.opacity=s>=r.L?.35:1});
+  });
+});
+
+/* ---------- A4 décibels ---------- */
+safe("a4",()=>{
+  const SUP=[["Câble coaxial",60],["Guide circulaire",2],["Fibre optique",0.5]];
+  function draw(){
+    const d=+$("#r4").value;$("#o4").textContent=nf(d)+" km";
+    $("#bars4").innerHTML=SUP.map(([n,a])=>{const l=a*d,p=100*10**(-l/10);return `<div><span>${n}</span><span class="tr"><i style="width:${p}%"></i></span><span>${p<0.01?"≈ 0 %":nf(p,p<1?2:0)+" %"}</span></div>`}).join("");
+    const l=0.5*d;$("#t4").innerHTML=`Fibre : perte = 0,5 × ${nf(d)} = <b>${nf(l)} dB</b> → il reste <b>${nf(100*10**(-l/10),1)} %</b> de la puissance.<br>Coaxial : 60 × ${nf(d)} = <b>${nf(60*d,0)} dB</b> → ${d>=0.5?"le signal est perdu.":"il reste "+nf(100*10**(-6*d),1)+" %."}`;
+  }
+  function dbm(){
+    const v=+$("#r4b").value;$("#o4b").textContent=(v>0?"+":"")+v+" dBm";
+    const mw=10**(v/10);const s=mw>=1?nf(mw,mw<10?2:0)+" mW":mw>=0.001?nf(mw*1000,mw*1000<10?2:0)+" µW":nf(mw*1e6,1)+" nW";
+    $("#t4b").textContent=(v>0?"+":"")+v+" dBm = "+s;
+    $("#t4c").innerHTML=`10 × log(P / 1 mW). Chaque <b>+10 dB</b> multiplie par 10, chaque <b>+3 dB</b> double à peu près.`;
+  }
+  $("#r4").addEventListener("input",draw);$("#r4b").addEventListener("input",dbm);draw();dbm();
+});
+
+/* ---------- A5 hertzien ---------- */
+safe("a5",()=>{
+  const F=[2,4,6,7,8,11,13,15,18,23,26,32,38],K=1.2,G=260,LOS=110,tw=$("#tw");
+  [70,570].forEach((x,i)=>{S("path",{d:`M${x-16} ${G} L${x} ${LOS+10} L${x+16} ${G} M${x-12} ${G-30} L${x+12} ${G-60} M${x+12} ${G-30} L${x-12} ${G-60} M${x-8} ${G-90} L${x+8} ${G-115}`,style:"fill:none;stroke:var(--ink);stroke-width:3"},tw);S("path",{d:i?`M${x-4} ${LOS-22} q-18 22 0 44`:`M${x+4} ${LOS-22} q18 22 0 44`,style:"fill:none;stroke:var(--ink);stroke-width:5"},tw);S("circle",{cx:x,cy:LOS,r:5,style:"fill:var(--o)"},tw)});
+  const win=$("#b5win"),waves=[];for(let i=0;i<7;i++)waves.push(S("line",{y1:LOS-10,y2:LOS+10,style:"stroke:var(--t);stroke-width:3;stroke-linecap:round"},$("#g5w")));
+  const band=f=>f<=3?"bande basse du cours (2–40 GHz)":f<=6?"4–6 GHz : la bande la plus utilisée":f<=8?"7–8 GHz : longues distances (25 à 50 km)":f<=15?"11–15 GHz : portée limitée par la pluie":"18–38 GHz : liaisons courtes en ville (0 à 10 km)";
+  let R=0;
+  function draw(){
+    const D=+$("#r5d").value,f=F[$("#r5f").value],h=+$("#r5h").value;
+    $("#o5d").textContent=D+" km";$("#o5f").textContent=f+" GHz";$("#o5h").textContent=h+" m";
+    R=17.3*Math.sqrt(D/(4*f));const ry=R*K,top=G-h*K;
+    $("#e5").setAttribute("ry",ry);
+    $("#b5r").setAttribute("y",top);$("#b5r").setAttribute("height",h*K);
+    win.innerHTML="";for(let y=top+8;y<G-10;y+=16)for(const x of [300,322])S("rect",{x,y,width:14,height:8,style:"fill:var(--bg)"},win);
+    const hit=top<LOS+ry,far=D>100;
+    $("#e5").style.fill=hit?"var(--bad)":"var(--t)";$("#e5").style.stroke=hit?"var(--bad)":"var(--t)";
+    $("#t5s").textContent=hit?"Zone de Fresnel obstruée !":far?"Trop loin : il faut un relais":"Liaison dégagée";
+    $("#t5s").style.fill=hit||far?"var(--bad)":"var(--t)";
+    const clear=(LOS+ry-top)/K;
+    $("#t5").innerHTML=`<div class="big">R ≈ ${nf(R)} m</div><div style="margin-top:6px">R = 17,3 × √(${D/2} × ${D/2} / (${D} × ${f})) au milieu du trajet.<br>${band(f)}.<br>${hit?`L'immeuble entre de <b>${nf(clear)} m</b> dans l'ellipse : baisse-le, ou monte les antennes.`:`L'immeuble reste <b>${nf(-clear)} m</b> sous l'ellipse.`}${far?"<br><b>D &gt; 100 km</b> : place un relais (passif = réflecteur, actif = amplifie et retransmet).":""}</div>`;
+  }
+  ["#r5d","#r5f","#r5h"].forEach(s=>$(s).addEventListener("input",draw));
+  drag($("#b5"),$("#s5"),p=>{const h=Math.round(Math.max(0,Math.min(120,(G-p.y)/K)));$("#r5h").value=h;draw()});
+  draw();
+  anim($("#s5"),t=>{waves.forEach((w,i)=>{const x=90+((i*70+t*110)%460);w.setAttribute("x1",x);w.setAttribute("x2",x);const k=Math.sin(Math.PI*(x-70)/500);w.setAttribute("y1",LOS-6-R*K*.7*k);w.setAttribute("y2",LOS+6+R*K*.7*k)})});
+});
+
+/* ---------- A6 satellites ---------- */
+safe("a6",()=>{
+  const O={geo:{r:152,w:1,lim:1.35,alt:"36 000 km",lat:240,perm:"oui : fixe au-dessus de la station",app:"téléphonie fixe, télévision, données",deb:"jusqu'à 155 Mbit/s",name:"GEO · géostationnaire"},meo:{r:118,w:2.6,lim:1.1,alt:"2 000 à 12 000 km",lat:130,perm:"non : orbite défilante, il faut une constellation",app:"téléphonie mobile, données",deb:"9,6 à 38 kbit/s",name:"MEO · orbite moyenne"},leo:{r:88,w:5.5,lim:.85,alt:"800 à 2 000 km",lat:50,perm:"non : orbite défilante, il faut une constellation",app:"téléphonie mobile, données",deb:"2,4 kbit/s à 155 Mbit/s",name:"LEO · orbite basse"}};
+  let mode="geo",con=false,ping=null,sats=[];const CX=320,CY=170,W=0.35;
+  const gs=$("#g6s"),gc=$("#g6c");
+  function build(){
+    gs.innerHTML="";gc.innerHTML="";sats=[];
+    const n=con?(mode==="geo"?3:6):1;
+    for(let k=0;k<n;k++){const g=S("g",{},gs);S("rect",{x:-16,y:-4,width:10,height:8,style:"fill:var(--sky)"},g);S("rect",{x:6,y:-4,width:10,height:8,style:"fill:var(--sky)"},g);S("rect",{x:-6,y:-7,width:12,height:14,rx:2,style:"fill:var(--ink)"},g);sats.push({g,off:k*2*Math.PI/n})}
+    if(con&&mode==="geo")for(let k=0;k<3;k++)S("path",{style:"fill:var(--li);fill-opacity:.14;stroke:none"},gc);
+    const o=O[mode];$("#b6c").textContent=mode==="geo"?(con?"1 seul GEO":"3 GEO pour couvrir la Terre"):(con?"1 seul satellite":"Constellation");
+    $("#t6").innerHTML=`<b>${o.name}</b><br>Altitude : <b>${o.alt}</b> · temps Terre–satellite : <b>≈ ${o.lat} ms</b><br>Permanence : ${o.perm}<br>Usages : ${o.app} · débit : ${o.deb}<span id="t6p"></span>`;
+  }
+  seg("#seg6",v=>{mode=v;con=false;$("#b6c").setAttribute("aria-pressed",false);ping=null;build()});
+  $("#b6c").addEventListener("click",()=>{con=!con;$("#b6c").setAttribute("aria-pressed",con);build()});
+  let vis=-1,last={sx:0,sy:0,ex:0,ey:0};
+  $("#b6p").addEventListener("click",()=>{const o=O[mode];if(vis<0){$("#t6p").innerHTML="<br><b style='color:var(--bad)'>Aucun satellite en vue : attends qu'il revienne, ou active la constellation.</b>";return}
+    $("#t6p").innerHTML=`<br>Ping : aller-retour ≈ <b>${2*o.lat} ms</b> (montée + descente)${RM?"":", ralenti ici pour que tu le voies"}.`;if(!RM)ping={t0:performance.now(),dur:o.lat*2*9}});
+  build();
+  anim($("#s6"),t=>{
+    const o=O[mode],te=W*t;
+    $("#g6e").setAttribute("transform",`rotate(${te*180/Math.PI} ${CX} ${CY})`);
+    const ex=CX+58*Math.cos(te),ey=CY+58*Math.sin(te);
+    vis=-1;let best=9;
+    sats.forEach((s,k)=>{const th=mode==="geo"?te+s.off:0.6+W*o.w*t+s.off;const x=CX+o.r*Math.cos(th),y=CY+o.r*Math.sin(th);s.g.setAttribute("transform",`translate(${x} ${y}) rotate(${th*180/Math.PI+90})`);s.x=x;s.y=y;let dl=Math.atan2(Math.sin(th-te),Math.cos(th-te));if(Math.abs(dl)<o.lim&&Math.abs(dl)<best){best=Math.abs(dl);vis=k}
+      if(con&&mode==="geo"){const p=gc.children[k];if(p){const a1=th-1.05,a2=th+1.05;p.setAttribute("d",`M${x} ${y} L${CX+58*Math.cos(a1)} ${CY+58*Math.sin(a1)} A58 58 0 0 1 ${CX+58*Math.cos(a2)} ${CY+58*Math.sin(a2)}Z`)}}});
+    const l=$("#l6");
+    if(vis>=0){const s=sats[vis];l.setAttribute("x1",ex);l.setAttribute("y1",ey);l.setAttribute("x2",s.x);l.setAttribute("y2",s.y);l.style.opacity=1;last={sx:s.x,sy:s.y,ex,ey}}else l.style.opacity=0;
+    $("#t6s").textContent=vis>=0?"Station reliée":"Hors de vue";$("#t6s").style.fill=vis>=0?"var(--t)":"var(--bad)";
+    const p=$("#p6");
+    if(ping){const k=(performance.now()-ping.t0)/ping.dur;if(k>=1){ping=null;p.setAttribute("cx",-50)}else{const a=k<.5?k*2:2-k*2;p.setAttribute("cx",last.ex+(last.sx-last.ex)*a);p.setAttribute("cy",last.ey+(last.sy-last.ey)*a)}}
+  });
+});
+
+/* ---------- A7 FDMA TDMA CDMA ---------- */
+safe("a7",()=>{
+  const N=["Nouakchott","Kiffa","Atar"],C=["var(--t)","var(--o)","var(--v)"],P=["url(#pn)","url(#pk)","url(#pa)"];
+  let mode="f",sel=-1;const g=$("#g7");let slots=null;
+  const TXT={f:"<b>FDMA</b> : chaque station a sa propre sous-bande de fréquences, tout le temps. Comme des étages.",t:"<b>TDMA</b> : tout le monde utilise la même porteuse, mais chacun son créneau de temps. Il faut une horloge commune : <b>synchronisation</b>.",c:"<b>CDMA</b> : tout le monde émet en même temps sur toute la bande ; chaque station a son <b>code</b>, et le récepteur décode celle qu'il veut écouter."};
+  function build(){
+    g.innerHTML="";slots=null;
+    if(mode==="f")N.forEach((n,i)=>{const r=S("rect",{x:70,y:36+i*60,width:540,height:50,rx:4,style:`fill:${C[i]}`},g);r.style.opacity=sel<0||sel===i?.85:.15;S("text",{x:86,y:67+i*60,style:"font:600 17px Inter;fill:#fff",text:`${n} · fréquence f${i+1}`},g)});
+    else if(mode==="t"){slots=S("g",{},g);for(let k=0;k<15;k++){const i=k%3;const r=S("rect",{x:70+k*60,y:36,width:56,height:168,rx:4,style:`fill:${C[i]}`},slots);r.style.opacity=sel<0||sel===i?.85:.15;S("text",{x:98+k*60,y:126,"text-anchor":"middle",style:"font:700 15px Inter;fill:#fff",text:N[i][0]},slots)}}
+    else N.forEach((n,i)=>{const r=S("rect",{x:70,y:30,width:540,height:180,style:`fill:${P[i]}`},g);r.style.opacity=sel<0?.55:sel===i?1:.08});
+    $("#t7").innerHTML=TXT[mode]+(sel>=0?`<br>Tu écoutes <b>${N[sel]}</b>.`:"")+'<span id="t7t"></span>';
+  }
+  seg("#seg7",v=>{mode=v;build()});
+  $("#seg7b").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;const s=+b.dataset.s;sel=sel===s?-1:s;$("#seg7b").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.s===sel));build()});
+  build();
+  anim($("#s7"),t=>{
+    const x=70+(t*70)%540;$("#l7").setAttribute("x1",x);$("#l7").setAttribute("x2",x);
+    if(slots){const off=(t*45)%180;slots.setAttribute("transform",`translate(${-off} 0)`);const k=Math.floor((x-70+off)/60)%3;const tt=$("#t7t");if(tt)tt.innerHTML=`<br>Créneau actuel : à <b>${N[k]}</b> de parler.`}
+  });
+});
+
+/* ---------- A8 ADSL ---------- */
+safe("a8",()=>{
+  const X=d=>60+d/6*540,A2=d=>d>5.4?0:24*Math.exp(-Math.max(0,d-.3)/1.4),V2=d=>d<1.6?A2(d)+96*(1-d/1.6)**2:A2(d);
+  let zoom=false;const ch=$("#ch8"),Y0=290,H=160;
+  const z=$("#z8");[[0,40/15,"var(--t)","internet + TV"],[40/15,70/15,"var(--o)","sans TV"],[70/15,6,"var(--bad)","pas d'internet HD"]].forEach(([a,b,c,n])=>{S("rect",{x:X(a),y:78,width:X(b)-X(a),height:8,style:`fill:${c};opacity:.7`},z);S("text",{x:(X(a)+X(b))/2,y:104,"text-anchor":"middle",class:"ls",text:n},z)});
+  function chart(){
+    ch.innerHTML="";const M=zoom?30:120,Y=v=>Y0-Math.min(v,M)/M*H;
+    S("line",{x1:60,y1:Y0,x2:600,y2:Y0,style:"stroke:var(--rule)"},ch);
+    for(let k=0;k<=6;k++)S("text",{x:X(k),y:Y0+16,"text-anchor":"middle",class:"ls",text:k},ch);
+    [M,M/2].forEach(v=>{S("line",{x1:60,y1:Y(v),x2:600,y2:Y(v),style:"stroke:var(--rule);stroke-dasharray:3 5"},ch);S("text",{x:56,y:Y(v)+5,"text-anchor":"end",class:"ls",text:v},ch)});
+    [[V2,"var(--v)","VDSL2"],[A2,"var(--t)","ADSL2+"]].forEach(([fn,c,n])=>{let d="";for(let k=0;k<=120;k++){const x=k/20;d+=(k?"L":"M")+X(x).toFixed(1)+" "+Y(fn(x)).toFixed(1)}S("path",{d,style:`fill:none;stroke:${c};stroke-width:3`},ch)});
+    S("text",{x:X(.55)+8,y:Y(Math.min(M,V2(.55)))-6,class:"ls",style:"fill:var(--v)",text:"VDSL2"},ch);
+    S("text",{x:X(2.2),y:Y(A2(2.2))-10,class:"ls",style:"fill:var(--t)",text:"ADSL2+"},ch);
+    S("text",{x:600,y:Y0-H-8,"text-anchor":"end",class:"ls",text:"débit en Mb/s"},ch);
+    ch.mk=S("line",{y1:Y0-H,y2:Y0,style:"stroke:var(--o);stroke-width:2"},ch);ch.da=S("circle",{r:6,style:"fill:var(--t)"},ch);ch.dv=S("circle",{r:6,style:"fill:var(--v)"},ch);ch.Y=Y;
+  }
+  function draw(){
+    const d=+$("#r8").value,x=X(d),dB=15*d,a=A2(d),v=V2(d);
+    $("#o8").textContent=nf(d,2)+" km";
+    $("#h8").setAttribute("transform",`translate(${x} 0)`);$("#w8").setAttribute("x2",x);
+    ch.mk.setAttribute("x1",x);ch.mk.setAttribute("x2",x);ch.da.setAttribute("cx",x);ch.da.setAttribute("cy",ch.Y(a));ch.dv.setAttribute("cx",x);ch.dv.setAttribute("cy",ch.Y(v));
+    const verdict=dB>70?"<b style='color:var(--bad)'>plus d'internet haut débit</b> (&gt; 70 dB) : il faudrait le satellite ou la fibre.":dB>40?"<b style='color:var(--o)'>internet oui, TV non</b> (&gt; 40 dB).":"<b>internet et TV</b> (&lt; 40 dB).";
+    $("#t8").innerHTML=`<div class="big">${nf(dB,0)} dB d'affaiblissement</div><div style="margin-top:6px">Verdict : ${verdict}<br>ADSL2+ ≈ <b>${nf(a)} Mb/s</b> · VDSL2 ≈ <b>${nf(v)} Mb/s</b>${d>1.6?" (au-delà de 1,6 km, le VDSL2 ne fait plus mieux)":d<=1.5?" (zone où le VDSL2 brille)":""}</div>`;
+  }
+  $("#r8").addEventListener("input",draw);
+  $("#b8z").addEventListener("click",()=>{zoom=!zoom;$("#b8z").setAttribute("aria-pressed",zoom);$("#b8z").textContent=zoom?"Voir jusqu'à 120 Mb/s":"Zoomer sur 0–30 Mb/s";chart();draw()});
+  drag($("#h8"),$("#s8"),p=>{$("#r8").value=Math.max(0,Math.min(6,(p.x-60)/540*6)).toFixed(2);draw()});
+  chart();draw();
+});
+
+/* ---------- A9 FTTx ---------- */
+safe("a9",()=>{
+  const ST=[[40,"Central",""],[190,"Quartier","N"],[340,"Trottoir","C"],[470,"Immeuble","B"],[600,"Logement","H"]];
+  const T=[["FTTN","Fiber To The Node","au nœud de quartier (répartiteur)","long : tout le quartier est en cuivre"],["FTTC","Fiber To The Curb","au sous-répartiteur, sur le trottoir","moyen : la paire de cuivre utilise le <b>VDSL2</b>"],["FTTB","Fiber To The Building","au pied de l'immeuble","court : quelques étages de cuivre"],["FTTH","Fiber To The Home","jusqu'aux prises murales du logement","aucun : 100 % fibre"]];
+  const st=$("#st9"),dots=[];
+  ST.forEach(([x,n,l],i)=>{S("circle",{cx:x,cy:120,r:9,style:"fill:var(--bg);stroke:var(--ink);stroke-width:3"},st);S("text",{x:Math.max(x,46),y:84,"text-anchor":"middle",class:"ls",text:n},st);if(l)S("text",{x,y:182,"text-anchor":"middle",style:"font:700 34px 'Libre Caslon Text',Georgia,serif;fill:var(--t)",text:l},st)});
+  S("text",{x:40,y:182,"text-anchor":"middle",class:"ls",text:"NRO"},st);
+  for(let i=0;i<6;i++)dots.push(S("circle",{r:4,cy:120,style:"fill:#fff"},$("#d9")));
+  function draw(){
+    const k=+$("#r9").value,x=ST[k+1][0],t=T[k];
+    $("#o9").textContent=t[0];$("#fo9").setAttribute("x2",x);
+    $("#t9").innerHTML=`<div class="big">${t[0]}</div><div style="margin-top:6px"><b>${t[1]}</b> : la fibre arrive ${t[2]}.<br>Cuivre restant : ${t[3]}.</div>`;
+  }
+  $("#r9").addEventListener("input",draw);draw();
+  anim($("#s9"),t=>{const x2=+$("#fo9").getAttribute("x2");dots.forEach((d,i)=>{const L=x2-40;d.setAttribute("cx",L>0?40+((i*L/6+t*120)%L):-20)})});
+});
+
+/* ---------- A10 GPON ---------- */
+safe("a10",()=>{
+  let mode="gpon",N=32,up=false,target=0,houses=[];const gl=$("#g10l"),gh=$("#g10h"),gp=$("#g10p");const OX=94,OY=162,CX=244,CY=162;
+  function build(){
+    gl.innerHTML="";gh.innerHTML="";gp.innerHTML="";houses=[];
+    const cols=N<=8?2:N<=32?4:8,rows=N/cols,x0=330,w=(630-x0)/cols,h=300/rows,s=Math.min(w,h)*.62;
+    $("#g10c").style.display=mode==="gpon"?"":"none";$("#t10o").textContent=mode==="gpon"?"OLT":"Switch";
+    if(mode==="gpon")S("line",{x1:OX,y1:OY,x2:CX,y2:CY,style:"stroke:var(--li);stroke-width:6"},gl);
+    for(let i=0;i<N;i++){const c=i%cols,r=Math.floor(i/cols),hx=x0+c*w+w/2,hy=12+r*h+h/2;
+      S("line",{x1:mode==="gpon"?270:OX,y1:mode==="gpon"?CY:OY,x2:hx-s/2,y2:hy,style:`stroke:var(--li);stroke-width:${N>32?1:1.6};stroke-opacity:.6`},gl);
+      const g=S("g",{style:"cursor:pointer"},gh);const b=S("path",{d:`M${hx-s/2} ${hy+s/2}v${-s*.55}l${s/2} ${-s*.45}l${s/2} ${s*.45}v${s*.55}z`,style:"fill:var(--o)"},g);S("rect",{x:hx-s/2-4,y:hy-s/2-4,width:s+8,height:s+8,style:"fill:transparent"},g);
+      g.addEventListener("click",()=>{target=i});houses.push({x:hx-s/2,y:hy,b,p:S("circle",{r:N>32?3:4.5,cx:-50,style:"fill:var(--t)"},gp)})}
+    houses.main=S("circle",{r:8,cx:-50,style:"fill:var(--t)"},gp);
+    $("#r10").max=N;if(+$("#r10").value>N)$("#r10").value=N;
+    txt();
+  }
+  function txt(){
+    const k=+$("#r10").value;$("#o10").textContent=k+" sur "+N;
+    $("#t10").innerHTML=mode==="gpon"?`<div class="big">≈ ${nf(2488/k)} Mb/s ↓ · ${nf(1244/k)} Mb/s ↑</div><div style="margin-top:6px">par abonné si ${k} voisin${k>1?"s":""} saturent l'arbre : 2488 ÷ ${k} et 1244 ÷ ${k}.<br>Lumière : <b>1490 nm</b> vers toi, <b>1310 nm</b> vers l'OLT. ${up?"Sens montant : chacun envoie <b>à son tour</b> pour que l'OLT distingue les ONT.":"Sens descendant : le coupleur copie tout vers toutes les maisons, chaque ONT garde <b>ses</b> paquets."}</div>`
+    :`<div class="big">100 à 1000 Mb/s par abonné</div><div style="margin-top:6px">Chaque maison a <b>sa propre fibre</b> jusqu'au NRO, branchée sur un switch actif : rien à partager, la plus évolutive, mais ${N} fibres à poser au lieu d'une et des démarches (syndic, copropriété).</div>`;
+  }
+  seg("#seg10",v=>{mode=v;build()});
+  $("#seg10b").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n){N=+b.dataset.n;target=0;$("#seg10b").querySelectorAll("[data-n]").forEach(x=>x.setAttribute("aria-pressed",x===b));build()}else if(b.id==="b10u"){up=!up;b.setAttribute("aria-pressed",up);txt()}});
+  $("#r10").addEventListener("input",txt);
+  build();
+  anim($("#s10"),t=>{
+    const cyc=2.4,ph=(t%cyc)/cyc,cyN=Math.floor(t/cyc),m=houses.main;
+    houses.forEach(h=>{h.p.setAttribute("cx",-50);h.b.style.fill="var(--o)"});m.setAttribute("cx",-50);
+    if(mode==="p2p"){const h=houses[target%N];const a=Math.min(1,ph*1.6);m.setAttribute("cx",OX+(h.x-OX)*a);m.setAttribute("cy",OY+(h.y-OY)*a);if(ph>.62)h.b.style.fill="var(--t)";return}
+    if(!up){
+      if(ph<.33){const a=ph/.33;m.setAttribute("cx",OX+(CX-OX)*a);m.setAttribute("cy",CY)}
+      else if(ph<.7){const a=(ph-.33)/.37;houses.forEach(h=>{h.p.setAttribute("cx",270+(h.x-270)*a);h.p.setAttribute("cy",CY+(h.y-CY)*a);h.p.style.opacity=1})}
+      else houses.forEach((h,i)=>{if(i===target%N){h.b.style.fill="var(--t)";h.p.setAttribute("cx",h.x);h.p.setAttribute("cy",h.y)}});
+    }else{
+      const h=houses[(cyN*5)%N];h.b.style.fill="var(--t)";
+      if(ph<.4){const a=ph/.4;m.setAttribute("cx",h.x+(270-h.x)*a);m.setAttribute("cy",h.y+(CY-h.y)*a)}
+      else if(ph<.8){const a=(ph-.4)/.4;m.setAttribute("cx",CX+(OX-CX)*a);m.setAttribute("cy",CY)}
+    }
+  });
+});
+
+/* ---------- A11 bilan ---------- */
+safe("a11",()=>{
+  const st={ptx:2,pmin:-26,a:0.25,nc:2,ne:8,m:1,sp:0};
+  const DEFS=[["ptx","P émise (dBm)",1],["pmin","Sensibilité (dBm)",1],["a","α (dB/km)",0.05],["nc","Connecteurs × 0,5 dB",1],["ne","Épissures × 0,1 dB",1],["m","Marge 3 dB (0/1)",1],["sp","Splitter 10,5 dB (0/1)",1]];
+  const box=$("#st11");
+  function ui(){box.innerHTML=DEFS.map(([k,n])=>`<div><span>${n}</span><span><button data-k="${k}" data-s="-1" aria-label="moins">−</button> <b>${k==="a"?nf(st[k],2):st[k]}</b> <button data-k="${k}" data-s="1" aria-label="plus">+</button></span></div>`).join("")}
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const [k,,step]=DEFS.find(d=>d[0]===b.dataset.k);let v=+(st[k]+step*b.dataset.s).toFixed(2);if(k==="m"||k==="sp")v=Math.max(0,Math.min(1,v));if(k==="a")v=Math.max(0.05,v);if(k==="nc"||k==="ne")v=Math.max(0,v);st[k]=v;ui();draw()});
+  function calc(){const d=+$("#r11").value,B=st.ptx-st.pmin,c=st.nc*.5,e=st.ne*.1,s=st.sp*10.5,m=st.m*3,f=st.a*d,fixed=c+e+s+m;return{d,B,c,e,s,m,f,fixed,tot:fixed+f,prx:st.ptx-(f+c+e+s),dmax:(B-fixed)/st.a}}
+  function draw(){
+    const r=calc();$("#o11").textContent=nf(r.d)+" km";
+    const W=Math.max(r.B,r.tot)||1,over=Math.max(0,r.tot-r.B);
+    const segs=[[r.f,"var(--li)"],[r.c,"var(--cu)"],[r.e,"var(--mut)"],[r.s,"var(--v)"],[r.m,"var(--t)"]];
+    let acc=0;$("#bar11").innerHTML=segs.map(([v,c])=>{const vis=Math.max(0,Math.min(v,r.B-acc));acc+=v;return `<i style="width:${vis/W*100}%;background:${c}"></i>`}).join("")+(over?`<i style="width:${over/W*100}%;background:var(--bad)"></i>`:"")+`<span style="position:absolute;left:${r.B/W*100}%;top:-6px;bottom:-6px;border-left:3px solid var(--ink)"></span>`;
+    const ok=r.tot<=r.B+1e-9;
+    $("#t11").innerHTML=`<div class="big" style="color:${ok?"var(--t)":"var(--bad)"}">${ok?"Liaison OK":"Budget dépassé"}</div><div style="margin-top:6px">Budget = ${st.ptx} − (${String(st.pmin).replace("-","−")}) = <b>${nf(r.B,2)} dB</b> · pertes fixes (marge comprise) = <b>${nf(r.fixed,2)} dB</b><br>d<sub>max</sub> = (${nf(r.B,2)} − ${nf(r.fixed,2)}) / ${nf(st.a,2)} = <b>${r.dmax>0?nf(r.dmax,1)+" km":"impossible"}</b><br>À ${nf(r.d)} km : P<sub>rx</sub> = ${st.ptx} − ${nf(r.f+r.c+r.e+r.s,2)} = <b>${nf(r.prx,2)} dBm</b>, soit ${r.prx>=st.pmin?`<b>${nf(r.prx-st.pmin,2)} dB</b> au-dessus de la sensibilité.`:`<b>${nf(st.pmin-r.prx,2)} dB</b> en dessous de la sensibilité : le récepteur ne capte plus.`}</div>`;
+  }
+  $("#r11").addEventListener("input",draw);
+  $("#b11t").addEventListener("click",()=>{Object.assign(st,{ptx:2,pmin:-26,a:0.25,nc:2,ne:8,m:1,sp:0});$("#r11").value=40;ui();draw()});
+  $("#b11m").addEventListener("click",()=>{const r=calc();$("#r11").value=Math.max(0,Math.min(120,r.dmax)).toFixed(1);draw()});
+  ui();draw();
+});
+
+/* ---------- cartes ---------- */
+safe("cards",()=>{
+  const C=[["Une box « 20 Méga », c'est…","la réception (download). L'émission est ≈ 20 fois plus faible.","Atelier 1"],["Haut débit / très haut débit","HD : > 256 kbit/s. THD : > 50 Mbit/s ↓ et > 5 Mbit/s ↑.","Ateliers 1 et 9"],["Le câble ACE","≈ 17 000 km de la France à l'Afrique du Sud, atterrit à Nouakchott.","Chapitre 1"],["La fibre en Mauritanie","≈ 6 000 km le long des routes + ≈ 900 km de boucles en ville.","Chapitre 1"],["SNIM, OMVS, SOMELEC","SNIM : 665 km le long du chemin de fer. OMVS et SOMELEC : fibre sur les lignes haute tension.","Chapitre 1"],["WARCIP à Nouakchott","une boucle de 144 FO (IMT, Université, station SOGEM).","Chapitre 1"],["Monomode","8/125 µm, laser seulement, > 10 GHz, WAN.","Atelier 3"],["Multimode gradient d'indice","62,5 ou 50 µm, sinusoïde, 600–3000 MHz·km, LAN.","Atelier 3"],["0 dBm et −30 dBm","0 dBm = 1 mW ; −30 dBm = 1 µW.","Atelier 4"],["Faisceau hertzien","2–40 GHz, 4–6 GHz la plus utilisée, jusqu'à ≈ 100 km sans relais.","Atelier 5"],["Satellite GEO","36 000 km, ≈ 240 ms, 3 satellites couvrent la Terre sauf les pôles.","Atelier 6"],["Satellite LEO","800–2 000 km, ≈ 50 ms, défilant : constellation.","Atelier 6"],["FDMA / TDMA / CDMA","fréquences / créneaux de temps (synchro) / codes.","Atelier 7"],["ADSL","3 bandes (voix, upload, download) ; > 40 dB : pas de TV ; > 70 dB : pas d'internet HD.","Atelier 8"],["VDSL2","120 ↓ / 60 ↑ Mb/s, jusqu'à 1 500 m ; après 1,6 km = ADSL2+.","Atelier 8"],["FTTC","fibre jusqu'au sous-répartiteur, puis cuivre en VDSL2.","Atelier 9"],["OLT, ONT, coupleur","actif au central / actif chez toi / passif au PM.","Atelier 10"],["GPON","64 abonnés max, 2488 ↓ / 1244 ↑ Mb/s partagés, 1490 / 1310 nm.","Atelier 10"],["Distance max d'un bilan","d<sub>max</sub> = (budget − pertes fixes) / α.","Atelier 11"],["Exercice 2 du TD","budget 28 dB, pertes fixes 4,8 dB, d<sub>max</sub> = 92,8 km ; avec splitter 50,8 km.","Atelier 11"]];
+  let order=C.map((_,i)=>i);
+  const draw=()=>{$("#cards").innerHTML=order.map(i=>`<button class="card" aria-pressed="false"><span class="ci"><span class="cf"><b>${C[i][0]}</b><small>${C[i][2]} · touche pour retourner</small></span><span class="cb">${C[i][1]}</span></span></button>`).join("")};
+  $("#cards").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+  $("#b12s").addEventListener("click",()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}draw()});
+  $("#b12r").addEventListener("click",()=>document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed","false")));
+  draw();
+});
+
+/* ---------- navigation, boucle ---------- */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:RM?"auto":"smooth"});return}
+  const d=e.target.closest("[data-done]");if(d){const id=d.dataset.done;done=done.includes(id)?done.filter(x=>x!==id):[...done,id];saveDone();prog()}
+});
+prog();
+anims.forEach(a=>io.observe(a.el));
+const t0=performance.now();let tf=0;
+function loop(now){const t=RM?0:(now-t0)/1000;anims.forEach(a=>{if(a.vis||!tf)try{a.fn(t)}catch(err){console.error(err)}});tf=1;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
