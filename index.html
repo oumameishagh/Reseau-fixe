@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réseaux fixes · Révision</title>
+<meta name="description" content="Réviser le module Réseaux fixes : ateliers à manipuler, QCM avec examen blanc et guide de révision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b5d63'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffc53d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4e9eb);--mut:light-dark(#596068,#9aa5a9);--rule:light-dark(#d9dcdf,#26343a);--t:light-dark(#0b5d63,#5fc4ca);--tbg:light-dark(#e5f1f1,#11302f);--soft:light-dark(#f3f6f6,#132024);--card:light-dark(#fff,#0f1a1d);--li:light-dark(#e3a008,#ffc53d);--o:light-dark(#d96c1e,#ff9c55);--sky:light-dark(#3b7dd0,#5b9be6)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(36px,7vw,80px) max(5vw,18px) 32px;text-align:center}
+.kicker{display:inline-block;margin:0;padding:6px 14px;border-radius:99px;background:var(--tbg);color:var(--t);font-size:14px;font-weight:600}
+h1{margin:18px 0 0;font:400 clamp(36px,6.4vw,62px)/1.08 "Libre Caslon Text",Georgia,serif}
+h1 em{color:var(--t)}
+.lead{max-width:44ch;margin:16px auto 0;color:var(--mut);font-size:clamp(17px,2vw,19px)}
+svg.art{display:block;width:100%;max-width:640px;height:auto;margin:clamp(20px,4vw,36px) auto 0;overflow:visible}
+.cards{list-style:none;margin:clamp(24px,4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;text-align:left}
+.cards a{position:relative;display:flex;flex-direction:column;height:100%;padding:24px 22px 20px;border:1.5px solid var(--rule);border-radius:20px;background:var(--card);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cards a:hover,.cards a:focus-visible{transform:translateY(-4px);border-color:var(--t);box-shadow:0 10px 28px -14px var(--t)}
+.cards a:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--t);color:var(--bg);font-weight:700}
+.step{margin:16px 0 2px;color:var(--t);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cards h2{margin:0;font:400 26px/1.15 "Libre Caslon Text",Georgia,serif}
+.cards p{flex:1;margin:8px 0 16px;color:var(--mut);font-size:16px}
+.go{color:var(--t);font-weight:600}
+.go::after{content:" →";display:inline-block;transition:transform .2s}
+.cards a:hover .go::after{transform:translateX(4px)}
+footer{padding:24px 18px 32px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:600px){svg.art text{font-size:26px}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.float,.cards a,.go::after{animation:none;transition:none}.pulse{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Module Réseaux fixes · révision</p>
+  <h1>Réviser les réseaux fixes,<br><em>en douceur.</em></h1>
+  <p class="lead">De la paire torsadée au GPON : comprends en manipulant, puis entraîne-toi.</p>
+
+  <svg class="art" viewBox="0 0 640 200" role="img" aria-label="Une fibre relie le central à une maison, sous un satellite">
+    <line x1="16" y1="170" x2="624" y2="170" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/>
+    <!-- faisceaux du satellite -->
+    <path d="M318 52 L84 70 M342 52 L560 84" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".7"/>
+    <!-- satellite -->
+    <g class="float">
+      <g transform="translate(330 44)">
+        <rect x="-44" y="-8" width="30" height="16" rx="3" fill="var(--sky)"/>
+        <rect x="14" y="-8" width="30" height="16" rx="3" fill="var(--sky)"/>
+        <line x1="-14" y1="0" x2="14" y2="0" stroke="var(--ink)" stroke-width="3"/>
+        <rect x="-11" y="-12" width="22" height="24" rx="5" fill="var(--ink)"/>
+        <circle cx="0" cy="0" r="4" fill="var(--li)"/>
+      </g>
+    </g>
+    <!-- central -->
+    <rect x="40" y="92" width="84" height="78" rx="10" fill="var(--t)"/>
+    <g fill="var(--li)" opacity=".9">
+      <rect x="54" y="106" width="14" height="10" rx="2"/><rect x="75" y="106" width="14" height="10" rx="2"/><rect x="96" y="106" width="14" height="10" rx="2"/>
+      <rect x="54" y="126" width="14" height="10" rx="2"/><rect x="75" y="126" width="14" height="10" rx="2"/><rect x="96" y="126" width="14" height="10" rx="2"/>
+    </g>
+    <line x1="84" y1="92" x2="84" y2="74" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="84" cy="70" r="5" fill="var(--o)"/>
+    <text x="82" y="192" text-anchor="middle" fill="var(--mut)" font-size="14" font-family="Inter,sans-serif">central</text>
+    <!-- fibre -->
+    <path id="fib" d="M124 150 C 220 150, 230 118, 320 118 S 420 150, 516 150" fill="none" stroke="var(--tbg)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M124 150 C 220 150, 230 118, 320 118 S 420 150, 516 150" fill="none" stroke="var(--t)" stroke-width="4" stroke-linecap="round"/>
+    <g class="pulse" fill="var(--li)">
+      <circle r="6"><animateMotion dur="3s" repeatCount="indefinite" begin="0s"><mpath href="#fib"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="3s" repeatCount="indefinite" begin="1s"><mpath href="#fib"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="3s" repeatCount="indefinite" begin="2s"><mpath href="#fib"/></animateMotion></circle>
+    </g>
+    <!-- maison -->
+    <rect x="516" y="116" width="88" height="54" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M506 120 L560 80 L614 120 Z" fill="var(--o)" stroke="var(--o)" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="530" y="130" width="18" height="16" rx="3" fill="var(--li)"/>
+    <rect x="566" y="136" width="22" height="34" rx="3" fill="var(--t)"/>
+    <text x="560" y="192" text-anchor="middle" fill="var(--mut)" font-size="14" font-family="Inter,sans-serif">chez toi</text>
+  </svg>
+
+  <ol class="cards">
+    <li><a href="R%C3%A9seaux%20fixes%20%C3%A0%20manipuler.html">
+      <span class="num">1</span>
+      <span class="step">Comprendre</span>
+      <h2>Les ateliers</h2>
+      <p>11 ateliers de 5 minutes à manipuler, des gestes pour retenir et des cartes à retourner.</p>
+      <span class="go">Commencer</span>
+    </a></li>
+    <li><a href="QCM%20R%C3%A9seaux%20fixes.html">
+      <span class="num">2</span>
+      <span class="step">S'entraîner</span>
+      <h2>Les QCM</h2>
+      <p>161 questions corrigées, un examen blanc de 20 questions et la liste de tes erreurs.</p>
+      <span class="go">M'entraîner</span>
+    </a></li>
+    <li><a href="guide.html">
+      <span class="num">3</span>
+      <span class="step">Tout relire</span>
+      <h2>Le guide</h2>
+      <p>Résumés des 4 chapitres, formules, pièges du QCM et antisèche, sur une seule page.</p>
+      <span class="go">Lire le guide</span>
+    </a></li>
+  </ol>
+</main>
+<footer>Ta progression reste enregistrée dans ton navigateur. Bon courage !</footer>
+</body>
+</html>
